@@ -19,6 +19,11 @@ create table if not exists public.appointments (
 
 alter table public.appointments enable row level security;
 
+-- مجوزهای سطح جدول؛ دسترسی نهایی همچنان با RLS محدود می‌شود.
+grant usage on schema public to anon, authenticated;
+grant insert on table public.appointments to anon, authenticated;
+grant select, update on table public.appointments to authenticated;
+
 drop policy if exists "public can request appointment" on public.appointments;
 create policy "public can request appointment"
 on public.appointments for insert to anon, authenticated
