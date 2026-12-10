@@ -1,6 +1,6 @@
 // برای فعال کردن رزرو آنلاین، مقادیر پروژه Supabase خود را اینجا وارد کنید.
 window.APP_CONFIG = {
-  SUPABASE_URL: '',
+  SUPABASE_URL: 'https://boipswpkhlqrrdjhpzam.supabase.co',
   SUPABASE_ANON_KEY: '',
   WHATSAPP_NUMBER: '989033579587',
   BARBER_NAME: 'متین صحرایی',
