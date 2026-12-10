@@ -1,6 +1,6 @@
 const cfg=window.APP_CONFIG,db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const $=s=>document.querySelector(s),authBox=$('#authBox'),dashboard=$('#dashboard'),message=$('#authMessage');
-const adminEmail='matinsahray@gmail.com';
+const adminEmail='matisahray@gmail.com';
 function setTab(tab){const login=tab==='login';$('#loginForm').classList.toggle('hidden',!login);$('#signupForm').classList.toggle('hidden',login);$('#showLogin').classList.toggle('active',login);$('#showSignup').classList.toggle('active',!login);message.textContent='';}
 $('#showLogin').onclick=()=>setTab('login');$('#showSignup').onclick=()=>setTab('signup');
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);message.textContent='در حال ورود…';const {data,error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){message.textContent=error.message;return;}if(!data.user.email_confirmed_at){await db.auth.signOut();message.textContent='ابتدا ایمیلت را تأیید کن و سپس وارد شو.';return;}await render(data.user);});
