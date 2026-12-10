@@ -21,7 +21,7 @@
 1. فایل `supabase-schema.sql` را در SQL Editor پروژه اجرا کنید. در پروژه فعلی، این فایل را به‌عنوان migration اجرا کنید؛ داده‌های رزرو قبلی حذف نمی‌شوند.
 2. در Authentication > Sign In / Providers، ورود ایمیلی و گزینه Confirm email را فعال کنید.
 3. در Authentication > URL Configuration، آدرس اصلی سایت و مسیر `https://yasynslamat.github.io/verno/account.html` را به Redirect URLs اضافه کنید.
-4. برای مدیر، کاربر ایمیل `matinsahray@gmail.com` باید در Supabase Auth وجود داشته باشد.
+4. برای مدیر، کاربر ایمیل `matisahray@gmail.com` باید در Supabase Auth وجود داشته باشد.
 5. آدرس و کلید عمومی Supabase در `config.js` تنظیم شده‌اند. کلید service_role را هرگز در سایت یا GitHub قرار ندهید.
 
 ## رفتار سامانه
