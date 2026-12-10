@@ -58,3 +58,28 @@ $$;
 
 revoke all on function public.get_booked_slots(date) from public;
 grant execute on function public.get_booked_slots(date) to anon, authenticated;
+
+
+-- کد محرمانه و غیرقابل حدس برای پیگیری هر رزرو
+alter table public.appointments
+  add column if not exists tracking_code uuid not null default gen_random_uuid();
+
+create unique index if not exists appointments_tracking_code_uidx
+  on public.appointments (tracking_code);
+
+-- خروجی عمومی فقط وضعیت، زمان و نام خدمت است؛ اطلاعات شخصی برگردانده نمی‌شود.
+create or replace function public.lookup_appointment(p_code uuid)
+returns table (status text, starts_at timestamptz, service_name text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select a.status, a.starts_at, a.service_name
+  from public.appointments as a
+  where a.tracking_code = p_code
+  limit 1;
+$$;
+
+revoke all on function public.lookup_appointment(uuid) from public;
+grant execute on function public.lookup_appointment(uuid) to anon, authenticated;
