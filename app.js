@@ -112,11 +112,11 @@ form.addEventListener('submit', async e => {
         await makeSlots();
         return;
       }
-      const {error} = await db.from('appointments').insert({
+      const {data: appointment, error} = await db.from('appointments').insert({
         customer_name:payload.name, phone:payload.phone, service_name:payload.service,
         starts_at:start.toISOString(), ends_at:end.toISOString(), note:payload.note,
         status:'pending'
-      });
+      }).select('tracking_code').single();
       if (error) {
         if (error.code==='23P01' || error.code==='23505') {
           statusEl.textContent='این ساعت توسط شخص دیگری درخواست شده است. لطفاً ساعت دیگری انتخاب کن.';
@@ -125,7 +125,9 @@ form.addEventListener('submit', async e => {
         }
         throw error;
       }
-      statusEl.textContent='درخواست نوبت با موفقیت ثبت شد. نوبت پس از تأیید متین قطعی می‌شود؛ برای هماهنگی می‌توانی پیام واتساپ هم بفرستی.';
+      if (!appointment?.tracking_code) throw new Error('کد پیگیری دریافت نشد');
+      statusEl.innerHTML = 'درخواست نوبت با موفقیت ثبت شد. نوبت پس از تأیید متین قطعی می‌شود.<br>کد پیگیری شما: <strong dir="ltr"></strong><br><a href="track.html">پیگیری وضعیت نوبت</a> — این کد را نگه دار.';
+      statusEl.querySelector('strong').textContent = appointment.tracking_code;
       form.reset();
       await makeSlots();
       return;
