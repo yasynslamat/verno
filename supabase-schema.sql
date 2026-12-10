@@ -35,7 +35,7 @@ drop policy if exists "admin updates appointments" on public.appointments;
 
 create policy "customers read own appointments" on public.appointments
 for select to authenticated
-using(user_id=auth.uid() or lower(coalesce(auth.jwt()->>'email',''))='matinsahray@gmail.com');
+using(user_id=auth.uid() or lower(coalesce(auth.jwt()->>'email',''))='matisahray@gmail.com');
 
 create policy "customers create own appointments" on public.appointments
 for insert to authenticated
@@ -43,8 +43,8 @@ with check(user_id=auth.uid() and status='pending' and length(customer_name) bet
 
 create policy "admin updates appointments" on public.appointments
 for update to authenticated
-using(lower(coalesce(auth.jwt()->>'email',''))='matinsahray@gmail.com')
-with check(lower(coalesce(auth.jwt()->>'email',''))='matinsahray@gmail.com');
+using(lower(coalesce(auth.jwt()->>'email',''))='matisahray@gmail.com')
+with check(lower(coalesce(auth.jwt()->>'email',''))='matisahray@gmail.com');
 
 -- تابع عمومی فقط بازه‌های اشغال‌شده را نشان می‌دهد و اطلاعات مشتریان را افشا نمی‌کند.
 create or replace function public.get_booked_slots(p_day date)
