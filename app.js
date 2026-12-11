@@ -62,6 +62,8 @@ async function loadServiceCatalog(){
   }
   activeServices=data||[];
   renderServiceCatalog();
+  const notice=document.querySelector('#servicesStatus');
+  if(notice)notice.textContent='';
 }
 
 if(window.jalaliDatepicker){
@@ -160,6 +162,8 @@ function overlaps(start,end,booked){
 
 async function makeSlots(){
   const requestId=++slotRequest;
+  const selectedService=activeServices.find(item=>item.id===serviceSelect.value);
+  const slotDuration=selectedService?.duration_minutes||cfg.SLOT_MINUTES;
   timeSelect.replaceChildren();
 
   if(!currentUser){
@@ -215,6 +219,7 @@ async function makeSlots(){
 }
 
 document.querySelector('#dateJalali').addEventListener('jdp:change',makeSlots);
+serviceSelect.addEventListener('change',makeSlots);
 
 form.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -258,7 +263,7 @@ form.addEventListener('submit',async event=>{
     if(availabilityError)throw availabilityError;
 
     const start=tehranDate(date,time);
-    const end=new Date(start.getTime()+cfg.SLOT_MINUTES*60000);
+    const end=new Date(start.getTime()+slotDuration*60000);
 
     if(overlaps(start,end,booked||[])){
       statusEl.textContent='این ساعت همین الان رزرو شده؛ ساعت دیگری انتخاب کن.';
