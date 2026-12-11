@@ -19,7 +19,7 @@
 - آدرس دقیق آرایشگاه عمداً درج نشده است.
 
 ## راه‌اندازی Supabase
-1. فایل `supabase-schema.sql` را در SQL Editor پروژه اجرا کنید. در پروژه فعلی، این فایل را به‌عنوان migration اجرا کنید؛ داده‌های رزرو قبلی حذف نمی‌شوند.
+1. فایل `supabase-schema.sql` را در SQL Editor پروژه اجرا کنید. در پروژه فعلی، این فایل را به‌عنوان migration اجرا کنید؛ داده‌های رزرو قبلی حذف نمی‌شوند.\n2. فایل `supabase-services-migration.sql` را هم اجرا کنید تا جدول خدمات و دسترسی امن مدیریت خدمات ساخته شود.
 2. در Authentication > Sign In / Providers، ورود ایمیلی و گزینه Confirm email را فعال کنید.
 3. در Authentication > URL Configuration، آدرس اصلی سایت و مسیر `https://yasynslamat.github.io/verno/account.html` را به Redirect URLs اضافه کنید.
 4. برای مدیر، کاربر ایمیل `matisahray@gmail.com` باید در Supabase Auth وجود داشته باشد.
