@@ -15,9 +15,9 @@ h1{}h1 em,h2 em{font-style:normal;}.hero-copy>p,.booking>div>p{line-height:2.2;f
 #bookingForm{padding:30px;}#bookingForm label{display:flex;flex-direction:column;gap:8px;font-size:12px;margin-bottom:16px}#bookingForm input,#bookingForm select,#bookingForm textarea{width:100%;padding:12px 13px;font:13px Vazirmatn;outline:none;transition:border .2s,box-shadow .2s}#bookingForm input:focus,#bookingForm select:focus,#bookingForm textarea:focus{}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}#bookingForm .btn{width:100%}.status{font-size:10px;line-height:2}
 .closing{text-align:center;padding:95px 20px;}.closing h2{font-size:52px;margin:18px}.outline{margin-top:15px}
 footer{padding:26px 7vw;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px}footer>small{font:9px Georgia;letter-spacing:2px;color:#98a0ae}
-.admin,.account{max-width:1050px;margin:45px auto;padding:20px}.admin h1,.account h1{font-size:36px;}.adminbox,.account-card{padding:25px;margin:18px 0;}.admin input,.account input{padding:12px;margin:5px;font:14px Vazirmatn}.admin button,.account button{padding:11px 17px;border:0;margin:5px;cursor:pointer;font:13px Vazirmatn}.admin .muted,.account .muted{}.appt,.booking-item{padding:15px 0;border-bottom:1px solid var(--line);line-height:2}.hidden{display:none}.tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs button{}.tabs button.active{}.account label{font-size:12px;}.account input{display:block;width:100%;margin:8px 0 16px}.status-label,.message{}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin{max-width:1050px;margin:45px auto;padding:20px}.admin h1{font-size:36px;}.adminbox,.account-card{padding:25px;margin:18px 0;}.admin input,.admin button{padding:11px 17px;border:0;margin:5px;cursor:pointer;font:13px Vazirmatn}.admin .muted{}.appt,.booking-item{padding:15px 0;border-bottom:1px solid var(--line);line-height:2}.hidden{display:none}.tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs button{}.tabs button.active{}.message{}
 @media(max-width:800px){.header{padding:0 5vw}.header nav{display:none;position:absolute;top:81px;right:0;left:0;padding:22px 6vw;flex-direction:column;gap:17px;border-bottom:1px solid var(--line)}.header nav.open{display:flex}.call{display:none}.hamb{display:block}.hero{grid-template-columns:1fr;}.hero-visual{grid-row:1;}.ring{}.monogram{}.hero-copy{grid-row:2}.hero-tags{margin-top:38px;gap:12px;flex-wrap:wrap}.scroll{left:7vw}.section{}.about{grid-template-columns:1fr;gap:18px}.services{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.tile{}.booking{grid-template-columns:1fr;gap:30px}.booking h2{font-size:42px}.closing h2{font-size:42px}footer{flex-wrap:wrap;gap:18px}.side-note{left:0}.seal{bottom:10px}}
-@media(max-width:480px){.services,.gallery{grid-template-columns:1fr}.tile{}.form-row,.account-grid{grid-template-columns:1fr}.hero{}.hero-tags{font-size:9px}.section-head{align-items:start;gap:12px;flex-direction:column}#bookingForm{padding:20px}.admin,.account{padding:14px;margin:25px auto}footer{justify-content:center;text-align:center}}
+@media(max-width:480px){.services,.gallery{grid-template-columns:1fr}.tile{}.form-row,.hero{}.hero-tags{font-size:9px}.section-head{align-items:start;gap:12px;flex-direction:column}#bookingForm{padding:20px}.admin{padding:14px;margin:25px auto}footer{justify-content:center;text-align:center}}
 
 
 /* Verno / bold dark art direction */
@@ -81,14 +81,14 @@ h1 em,h2 em{color:var(--accent);text-shadow:0 0 35px #ff5b3538}
 .closing h2{color:#f5f1e9}
 .outline{border:1px solid #ff7656;color:#ff7656;background:transparent;border-radius:2px}
 footer{background:#08090c;border-color:#ffffff16;color:#898d98}
-.admin,.account{color:var(--ink)}.admin h1,.account h1{color:#f4f2ec}
+.admin{color:var(--ink)}.admin h1{color:#f4f2ec}
 .adminbox,.account-card{background:#111319;border:1px solid #ffffff18;border-radius:3px;box-shadow:0 15px 50px #0005}
-.admin input,.account input{background:#0a0b0f;color:#f4f2ec;border:1px solid #343843;border-radius:2px}
-.admin button,.account button{background:var(--accent);color:#090a0d;border-radius:2px;font-weight:700}
-.admin .muted,.account .muted{color:#9699a3}
+.admin input,
+.admin button{background:var(--accent);color:#090a0d;border-radius:2px;font-weight:700}
+.admin .muted{color:#9699a3}
 .appt,.booking-item{border-color:#ffffff18;color:#eeeae2}
 .tabs button{background:#1b1e26;color:#d4d2cc}.tabs button.active{background:var(--accent);color:#090a0d}
-.account label{color:#c4c2bd}.status-label,.message{color:#ff7959}
+.message{color:#ff7959}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes orbitPulse{0%,100%{box-shadow:0 0 0 1px #ff5b351c,0 0 55px #ff5b3520,0 0 140px #ff5b3512}50%{box-shadow:0 0 0 1px #ff5b3540,0 0 75px #ff5b3530,0 0 170px #ff5b351c}}
 @keyframes tileGlow{from{transform:scale(.96);opacity:.65}to{transform:scale(1.04);opacity:1}}
