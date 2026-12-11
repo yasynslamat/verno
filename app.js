@@ -198,12 +198,12 @@ async function makeSlots(){
   const now=new Date();
   let count=0;
 
-  for(let minutes=cfg.OPEN_HOUR*60;minutes+cfg.SLOT_MINUTES<=cfg.CLOSE_HOUR*60;minutes+=cfg.SLOT_MINUTES){
+  for(let minutes=cfg.OPEN_HOUR*60;minutes+slotDuration<=cfg.CLOSE_HOUR*60;minutes+=cfg.SLOT_MINUTES){
     const hour=String(Math.floor(minutes/60)).padStart(2,'0');
     const minute=String(minutes%60).padStart(2,'0');
     const value=hour+':'+minute;
     const start=tehranDate(dateInput.value,value);
-    const end=new Date(start.getTime()+(service.duration_minutes||cfg.SLOT_MINUTES)*60000);
+    const end=new Date(start.getTime()+slotDuration*60000);
 
     if(dateInput.value===tehranToday()&&start<=now)continue;
     if(db&&overlaps(start,end,booked))continue;
@@ -263,7 +263,7 @@ form.addEventListener('submit',async event=>{
     if(availabilityError)throw availabilityError;
 
     const start=tehranDate(date,time);
-    const end=new Date(start.getTime()+slotDuration*60000);
+    const end=new Date(start.getTime()+(service.duration_minutes||cfg.SLOT_MINUTES)*60000);
 
     if(overlaps(start,end,booked||[])){
       statusEl.textContent='این ساعت همین الان رزرو شده؛ ساعت دیگری انتخاب کن.';
