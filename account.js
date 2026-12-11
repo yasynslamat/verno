@@ -2,6 +2,7 @@ const cfg=window.APP_CONFIG,db=window.supabase.createClient(cfg.SUPABASE_URL,cfg
 const $=s=>document.querySelector(s),authBox=$('#authBox'),dashboard=$('#dashboard'),message=$('#authMessage');
 function setTab(tab){const login=tab==='login';$('#loginForm').classList.toggle('hidden',!login);$('#signupForm').classList.toggle('hidden',login);$('#showLogin').classList.toggle('active',login);$('#showSignup').classList.toggle('active',!login);message.textContent='';}
 $('#showLogin').onclick=()=>setTab('login');$('#showSignup').onclick=()=>setTab('signup');
+setTab(new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login');
 
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
