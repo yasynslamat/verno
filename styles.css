@@ -332,3 +332,34 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
     transform:none;
   }
 }
+
+
+/* Admin service catalog */
+.admin-services{margin-top:30px;padding:26px;background:#101217;border:1px solid #ffffff18;box-shadow:0 20px 65px #0005}
+.admin-service-intro{margin:-8px 0 20px;color:#9296a1;font-size:10px}
+.admin-service-form{padding:19px;background:#0b0d12;border:1px solid #ffffff18}
+.admin-service-form-heading,.admin-service-form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-service-form-heading strong{font-size:12px;color:#f0ede6}
+.admin-text-button{border:0;background:none;color:#ff987d;font:10px Vazirmatn;cursor:pointer}
+.admin-service-fields{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:12px;margin-top:15px}
+.admin-service-fields label{display:flex;flex-direction:column;gap:6px;color:#b7b8bf;font-size:10px}
+.admin-service-fields input{width:100%;height:42px;padding:0 11px;border:1px solid #30343e;background:#12151c;color:#f4f1ea;font:11px Vazirmatn;outline:none}
+.admin-service-fields input:focus{border-color:#ff7656}
+.admin-service-description{grid-column:1/-1}
+.admin-service-form-actions{justify-content:flex-start;margin-top:14px}
+.admin-service-form-actions .admin-primary{min-width:150px;margin:0}
+.admin-service-form-actions .admin-feedback{margin:0}
+.admin-services-list{display:grid;gap:9px;margin-top:13px}
+.admin-service-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(110deg,#191c24,#111319);border:1px solid #ffffff14;border-right:2px solid #43c58a}
+.admin-service-card.is-inactive{border-right-color:#777c88;opacity:.78}
+.admin-service-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-service-title h3{margin:0;color:#f4f1ea;font-size:13px}
+.admin-service-state{font-size:9px;padding:3px 8px;border:1px solid #ffffff25;color:#9da1aa}
+.admin-service-state.is-active{color:#70d8a8;border-color:#43c58a55;background:#43c58a12}
+.admin-service-info>p{margin:5px 0 8px;color:#9296a1;font-size:10px}
+.admin-service-meta{display:flex;align-items:center;gap:15px}
+.admin-service-meta strong{font-size:11px;color:#ff987d}
+.admin-service-meta span{font-size:9px;color:#a5a7b0}
+.admin-service-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:700px){.admin-services{padding:18px 12px}.admin-service-fields{grid-template-columns:1fr 1fr}.admin-service-description{grid-column:1/-1}}
+@media(max-width:520px){.admin-service-card{align-items:flex-start;flex-direction:column}.admin-service-actions{width:100%}.admin-service-actions .admin-action{flex:1}.admin-service-form-actions{align-items:flex-start;flex-direction:column}.admin-service-fields{grid-template-columns:1fr 1fr}}
