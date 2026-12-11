@@ -11,7 +11,7 @@ if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
  db.auth.getUser().then(({data})=>{currentUser=data.user||null;if(currentUser){const meta=currentUser.user_metadata||{};form.elements.name.value=meta.full_name||'';form.elements.phone.value=meta.phone||'';statusEl.textContent='وارد حساب هستی؛ درخواست رزرو به حساب خودت متصل می‌شود.';}else statusEl.textContent='برای ثبت نوبت ابتدا وارد حساب کاربری‌ات شو.';});
 }else statusEl.textContent='اتصال سامانه رزرو در دسترس نیست.';
 const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
-dateInput.min=localToday();
+// The visible Jalali picker enforces the minimum date; #date stores the Gregorian ISO date.
 function overlaps(start,end,booked){return booked.some(b=>start<new Date(b.ends_at)&&end>new Date(b.starts_at));}
 async function makeSlots(){
  const requestId=++slotRequest;timeSelect.innerHTML='';
@@ -36,7 +36,7 @@ async function makeSlots(){
  }
  if(!count)timeSelect.innerHTML='<option value="">برای این روز ساعت آزادی وجود ندارد</option>';
 }
-dateInput.addEventListener('change',makeSlots);
+document.querySelector('#dateJalali').addEventListener('jdp:change',makeSlots);
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const {data:userData}=await db.auth.getUser();currentUser=userData.user;
