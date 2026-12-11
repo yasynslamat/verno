@@ -1,1 +1,43 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت | متین صحرایی</title><link rel="stylesheet" href="styles.css"><style>.admin{max-width:1100px;margin:50px auto;padding:20px}.adminbox{background:#17171b;padding:25px;margin:20px 0;border:1px solid #ffffff18}.admin input,.admin button{padding:12px;background:#0b0b0d;color:white;border:1px solid #555;margin:5px;font:14px Vazirmatn}.admin button{background:#d8b46a;color:#111;cursor:pointer}.appt{display:flex;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid #333;flex-wrap:wrap}.hidden{display:none}.muted{color:#aaa}</style></head><body><div class="admin"><a class="logo" href="index.html"><span>MS</span><b>MATIN SAHRAEI<small>ADMIN PANEL</small></b></a><h1>مدیریت نوبت‌ها</h1><div class="adminbox" id="loginBox"><p>ورود مدیر با ایمیل و رمز عبور Supabase</p><input id="email" type="email" placeholder="ایمیل مدیر"><input id="password" type="password" placeholder="رمز عبور"><button id="login">ورود</button><p id="loginStatus" class="muted"></p></div><div id="dashboard" class="hidden"><div class="adminbox"><button id="refresh">بروزرسانی نوبت‌ها</button><button id="logout">خروج</button><p id="adminStatus" class="muted"></p></div><div class="adminbox"><h2>درخواست‌ها</h2><div id="appointments"></div></div></div></div><script src="config.js?v=20261211"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>پنل مدیریت | متین صحرایی</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="admin">
+    <a class="logo" href="index.html">
+      <span>MS</span>
+      <b>MATIN SAHRAEI<small>ADMIN PANEL</small></b>
+    </a>
+    <h1>مدیریت نوبت‌ها</h1>
+
+    <section class="adminbox" id="loginBox">
+      <p>ورود مدیر با ایمیل و رمز عبور Supabase</p>
+      <input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username">
+      <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+      <button id="login" type="button">ورود</button>
+      <p id="loginStatus" class="muted" role="status"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="adminbox">
+        <button id="refresh" type="button">بروزرسانی نوبت‌ها</button>
+        <button id="logout" type="button">خروج</button>
+        <p id="adminStatus" class="muted" role="status"></p>
+      </div>
+      <div class="adminbox">
+        <h2>درخواست‌ها</h2>
+        <div id="appointments"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js?v=20261211"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
