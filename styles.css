@@ -105,3 +105,46 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
 .booking-gate p{font-size:13px;line-height:2.2;color:#a2a3aa;margin:0 0 24px}
 .booking-gate .btn{width:100%}
 @media(max-width:800px){.booking-gate{max-width:none;padding:30px 24px}}
+
+/* Verno / Dark Editorial authentication */
+.auth-body{min-height:100vh;background:#08090c;color:#f4f1ea}
+.auth-header{position:relative;top:auto;height:76px;padding:0 6vw;background:#08090c;border-bottom:1px solid #ffffff15}
+.auth-shell{max-width:1440px;min-height:calc(100vh - 140px);margin:0 auto;padding:42px 6vw 56px;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(34px,6vw,100px);align-items:stretch}
+.auth-editorial{min-height:690px;position:relative;overflow:hidden;padding:28px 32px;background:radial-gradient(ellipse at 52% 42%,#ff5b3524,transparent 42%),linear-gradient(145deg,#191b21,#0b0c10 70%);border:1px solid #ffffff17;display:flex;flex-direction:column;justify-content:space-between}
+.auth-editorial:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#ffffff0a 50%,transparent 50.2%),linear-gradient(#ffffff08 1px,transparent 1px);background-size:100% 100%,100% 72px;pointer-events:none;mask-image:linear-gradient(#000,transparent 90%)}
+.auth-editorial-top,.auth-editorial-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.auth-index,.auth-live,.auth-kicker,.auth-footnote,.auth-art-caption>span{font:10px Georgia;letter-spacing:2px;color:#858792}
+.auth-live{display:flex;align-items:center;gap:8px;font-size:8px}.auth-live i{width:6px;height:6px;border-radius:50%;background:#ff5b35;box-shadow:0 0 12px #ff5b35}
+.auth-art{position:absolute;inset:100px 0 125px;display:grid;place-items:center}
+.auth-orbit{position:absolute;width:min(68%,420px);aspect-ratio:1;border:1px solid #ff76564f;border-radius:50%;box-shadow:0 0 0 18px #ff5b3508,0 0 0 42px #ff5b3505,0 0 80px #ff5b3515}
+.auth-orbit-one{animation:orbitPulse 6s ease-in-out infinite}
+.auth-orbit-two{width:min(82%,510px);border-style:dashed;border-color:#ffffff24;animation:spinSlow 42s linear infinite}
+.auth-monogram{font:italic clamp(170px,23vw,310px)/1 Georgia;color:#f2eee6;text-shadow:0 0 65px #ff5b3538;position:relative;z-index:1}
+.auth-monogram span{color:#ff5b35}
+.auth-art-caption{position:absolute;bottom:8%;right:12%;display:flex;flex-direction:column;gap:12px}
+.auth-art-caption>b{font:700 clamp(18px,2vw,27px)/1.35 Georgia;letter-spacing:2px;color:#f1eee8}
+.auth-editorial-bottom{align-items:end}
+.auth-editorial-bottom>div{max-width:310px}.auth-editorial-bottom p{color:#a1a1a8;font-size:12px;line-height:2.1;margin:10px 0 0}
+.auth-side-number{font:italic 58px Georgia;color:#ff5b35;opacity:.8}
+.auth-content{display:flex;align-items:center;justify-content:center;padding:20px 0}
+.auth-content-inner{width:100%;max-width:490px}
+.auth-heading{margin-bottom:28px}.auth-heading h1{font-size:clamp(37px,4.4vw,58px);line-height:1.35;letter-spacing:-1.5px;margin:13px 0}
+.auth-heading>p{font-size:12px;color:#9699a3;margin:0}
+.auth-card{background:linear-gradient(145deg,#15171d,#0e1015);border:1px solid #ffffff19;padding:clamp(22px,3vw,36px);box-shadow:0 25px 75px #0008;position:relative}
+.auth-card:before{content:"";position:absolute;top:-1px;right:28px;width:70px;height:2px;background:#ff5b35;box-shadow:0 0 18px #ff5b35}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#090a0e;border:1px solid #ffffff12;margin-bottom:27px}
+.auth-tabs button{margin:0;padding:12px 8px;border:1px solid transparent;border-radius:0;background:transparent;color:#9699a3;font-size:12px}
+.auth-tabs button.active{background:#ff5b35;color:#090a0d;font-weight:800}
+.auth-form h2{font-size:22px;margin:0 0 5px;color:#f4f1ea}
+.auth-form-note{font-size:11px;color:#858994;margin:0 0 22px}
+.auth-form label{display:block;font-size:11px;color:#c8c5bf;margin:0 0 15px}
+.auth-form label small{color:#858994}
+.auth-form input{display:block;width:100%;height:48px;margin-top:8px;padding:0 14px;background:#090b0f;border:1px solid #30343e;border-radius:0;color:#f4f1ea;font:13px Vazirmatn;outline:none;transition:border .2s,box-shadow .2s}
+.auth-form input::placeholder{color:#626773}
+.auth-form input:focus{border-color:#ff5b35;box-shadow:0 0 0 3px #ff5b3518}
+.auth-submit{width:100%;height:49px;justify-content:space-between;padding:0 17px;margin-top:5px}
+.auth-message{min-height:22px;margin:13px 0 0;font-size:11px}
+.auth-footnote{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:8px}
+.auth-dashboard{width:100%}.auth-welcome-card{display:flex;justify-content:space-between;align-items:center;gap:20px}.auth-welcome-card h2{font-size:25px;margin:9px 0}.auth-dashboard-actions{display:flex;gap:8px;flex-wrap:wrap}.auth-dashboard-actions .btn{font-size:11px}.auth-appointments-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.auth-appointments-head h2{margin:0}.auth-footer{background:#08090c;border-top:1px solid #ffffff15;padding:18px 6vw;display:flex;justify-content:space-between;color:#898d98;font-size:10px}
+@media(max-width:900px){.auth-shell{grid-template-columns:1fr;max-width:680px;padding:28px 5vw 45px;gap:30px}.auth-editorial{min-height:360px;order:2}.auth-art{inset:65px 0 75px}.auth-monogram{font-size:190px}.auth-orbit{width:260px}.auth-orbit-two{width:310px}.auth-art-caption{bottom:0;right:8%}.auth-editorial-bottom p{max-width:260px}.auth-content{order:1;padding:8px 0}.auth-heading h1{font-size:43px}.auth-footnote{margin-top:17px}}
+@media(max-width:520px){.auth-header{padding:0 5vw}.auth-header .call{display:block;padding:8px 10px;font-size:10px}.auth-shell{padding:22px 4vw 35px}.auth-editorial{min-height:310px;padding:20px}.auth-live{font-size:7px;letter-spacing:1px}.auth-monogram{font-size:155px}.auth-orbit{width:215px}.auth-orbit-two{width:260px}.auth-art-caption>b{font-size:17px}.auth-side-number{font-size:42px}.auth-editorial-bottom p{font-size:10px}.auth-heading h1{font-size:38px}.auth-card{padding:21px 17px}.auth-welcome-card{align-items:flex-start;flex-direction:column}.auth-dashboard-actions{width:100%}.auth-dashboard-actions .btn{flex:1}.auth-appointments-head{align-items:flex-start;flex-direction:column}.auth-footer{padding:17px 5vw;font-size:9px}}
