@@ -7,24 +7,28 @@ create table if not exists public.services (
   price integer not null check (price >= 0),
   duration_minutes integer not null default 40 check (duration_minutes between 10 and 240),
   active boolean not null default true,
-  sort_order integer not null default 0,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  sort_order integer not null default 0
 );
 
 alter table public.services enable row level security;
 grant select on public.services to anon, authenticated;
-grant insert, update, delete on public.services to authenticated;
+grant insert, update on public.services to authenticated;
 
 drop policy if exists "public can read active services" on public.services;
 drop policy if exists "admin manages services" on public.services;
+drop policy if exists "admin inserts services" on public.services;
+drop policy if exists "admin updates services" on public.services;
 
 create policy "public can read active services" on public.services
 for select to anon, authenticated
 using (active = true or lower(coalesce(auth.jwt()->>'email','')) = 'matisahray@gmail.com');
 
-create policy "admin manages services" on public.services
-for all to authenticated
+create policy "admin inserts services" on public.services
+for insert to authenticated
+with check (lower(coalesce(auth.jwt()->>'email','')) = 'matisahray@gmail.com');
+
+create policy "admin updates services" on public.services
+for update to authenticated
 using (lower(coalesce(auth.jwt()->>'email','')) = 'matisahray@gmail.com')
 with check (lower(coalesce(auth.jwt()->>'email','')) = 'matisahray@gmail.com');
 
