@@ -6,15 +6,37 @@ const form=document.querySelector('#bookingForm'),statusEl=document.querySelecto
 let db=null,slotRequest=0,currentUser=null;
 serviceList.innerHTML=cfg.SERVICES.map((s,i)=>`<article class="service"><span class="num">0${i+1} / SERVICE</span><h3>${s.name}</h3><p>${s.description}</p><strong>${toman(s.price)}</strong><p>مدت تقریبی: ${cfg.SLOT_MINUTES} دقیقه</p></article>`).join('');
 serviceSelect.innerHTML='<option value="">انتخاب خدمت</option>'+cfg.SERVICES.map(s=>`<option value="${s.id}">${s.name} — ${toman(s.price)}</option>`).join('');
+const bookingGate=document.querySelector('#bookingGate');
+function setBookingAccess(user){
+ currentUser=user||null;
+ const allowed=!!currentUser;
+ form.hidden=!allowed;
+ bookingGate.hidden=allowed;
+ if(allowed){
+  const meta=currentUser.user_metadata||{};
+  form.elements.name.value=meta.full_name||form.elements.name.value||'';
+  form.elements.phone.value=meta.phone||form.elements.phone.value||'';
+  statusEl.textContent='وارد حساب هستی؛ درخواست رزرو به حساب خودت متصل می‌شود.';
+ }else{
+  form.reset();
+  statusEl.textContent='برای رزرو نوبت ابتدا وارد حساب کاربری‌ات شو.';
+  timeSelect.innerHTML='<option value="">پس از ورود، تاریخ را انتخاب کن</option>';
+ }
+}
 if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
  db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
- db.auth.getUser().then(({data})=>{currentUser=data.user||null;if(currentUser){const meta=currentUser.user_metadata||{};form.elements.name.value=meta.full_name||'';form.elements.phone.value=meta.phone||'';statusEl.textContent='وارد حساب هستی؛ درخواست رزرو به حساب خودت متصل می‌شود.';}else statusEl.textContent='برای ثبت نوبت ابتدا وارد حساب کاربری‌ات شو.';});
-}else statusEl.textContent='اتصال سامانه رزرو در دسترس نیست.';
+ db.auth.onAuthStateChange((event,session)=>setBookingAccess(session?.user||null));
+ db.auth.getUser().then(({data,error})=>{if(error)console.error(error);setBookingAccess(data?.user||null);});
+}else{
+ setBookingAccess(null);
+ statusEl.textContent='اتصال سامانه رزرو در دسترس نیست.';
+}
 const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
 // The visible Jalali picker enforces the minimum date; #date stores the Gregorian ISO date.
 function overlaps(start,end,booked){return booked.some(b=>start<new Date(b.ends_at)&&end>new Date(b.starts_at));}
 async function makeSlots(){
  const requestId=++slotRequest;timeSelect.innerHTML='';
+ if(!currentUser){timeSelect.innerHTML='<option value="">برای مشاهده ساعت‌ها وارد حساب شو</option>';return;}
  if(!dateInput.value){timeSelect.innerHTML='<option value="">ابتدا تاریخ را انتخاب کن</option>';return;}
  const day=new Date(dateInput.value+'T12:00:00');
  if(cfg.CLOSED_DAYS.includes(day.getDay())){timeSelect.innerHTML='<option value="">این روز تعطیل است</option>';return;}
@@ -39,7 +61,9 @@ async function makeSlots(){
 document.querySelector('#dateJalali').addEventListener('jdp:change',makeSlots);
 form.addEventListener('submit',async e=>{
  e.preventDefault();
+ if(!db){statusEl.textContent='اتصال سامانه رزرو در دسترس نیست.';return;}
  const {data:userData}=await db.auth.getUser();currentUser=userData.user;
+ setBookingAccess(currentUser);
  if(!currentUser){statusEl.textContent='برای رزرو ابتدا وارد حساب کاربری‌ات شو.';window.location.href='account.html?next=booking';return;}
  const f=new FormData(form),service=cfg.SERVICES.find(x=>x.id===f.get('service'));
  if(!service||!f.get('date')||!f.get('time')){statusEl.textContent='لطفاً خدمت، تاریخ و ساعت را کامل انتخاب کن.';return;}
