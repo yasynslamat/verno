@@ -11,6 +11,7 @@ $('#loginForm').addEventListener('submit',async e=>{
   const {data,error}=await db.auth.signInWithPassword({email,password:f.get('password')});
   if(error){message.textContent='ایمیل یا رمز عبور صحیح نیست.';return;}
   if(!data.user.email_confirmed_at){await db.auth.signOut();message.textContent='ابتدا ایمیلت را تأیید کن و سپس وارد شو.';return;}
+  if(new URLSearchParams(location.search).get('next')==='booking'){location.replace('index.html#booking');return;}
   await render(data.user);
 });
 
@@ -86,6 +87,7 @@ $('#logout').onclick=async()=>{await db.auth.signOut();dashboard.classList.add('
   const {data}=await db.auth.getUser();
   if(data.user){
     if(!data.user.email_confirmed_at){await db.auth.signOut();return;}
+    if(new URLSearchParams(location.search).get('next')==='booking'){location.replace('index.html#booking');return;}
     await render(data.user);
   }else if(new URLSearchParams(location.search).get('next')==='booking'){
     message.textContent='برای رزرو نوبت ابتدا وارد حساب کاربری‌ات شو.';
