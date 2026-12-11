@@ -16,6 +16,7 @@ h1{}h1 em,h2 em{font-style:normal;}.hero-copy>p,.booking>div>p{line-height:2.2;f
 .closing{text-align:center;padding:95px 20px;}.closing h2{font-size:52px;margin:18px}.outline{margin-top:15px}
 footer{padding:26px 7vw;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px}footer>small{font:9px Georgia;letter-spacing:2px;color:#98a0ae}
 .hidden{display:none!important}
+.account-card{padding:25px;margin:18px 0}
 .admin-body{min-height:100vh;background:radial-gradient(ellipse at 85% 0,#ff5b3512,transparent 34%),var(--bg);color:var(--ink)}
 .admin-shell{max-width:1240px;margin:0 auto;padding:0 34px 45px}
 .admin-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
