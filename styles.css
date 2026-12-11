@@ -154,3 +154,61 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
 .legacy-redirect{min-height:100vh;display:grid;place-items:center;padding:32px;text-align:center}
 .legacy-redirect main{max-width:520px;padding:28px;background:var(--surface);border:1px solid var(--line)}
 .legacy-redirect a{color:var(--accent);text-decoration:underline}
+
+
+/* Account appointments dashboard */
+.appointments-panel{overflow:hidden}
+.appointments-panel .auth-appointments-head{align-items:center;margin-bottom:22px}
+.appointments-panel .auth-appointments-head h2{font-size:25px;margin:7px 0 0}
+.appointments-total{font-size:11px;color:#ff8a6e;border:1px solid #ff5b3540;padding:7px 12px;white-space:nowrap}
+.appointment-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 25px}
+.appointment-stat{min-height:112px;padding:15px 16px;background:linear-gradient(145deg,#1a1d25,#101217);border:1px solid #ffffff13;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.appointment-stat:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:#777}
+.appointment-stat>span{font-size:10px;color:#b8b8bf}
+.appointment-stat strong{font:700 29px/1.3 Vazirmatn;color:#f5f1e9}
+.appointment-stat small{font-size:9px;color:#858995}
+.appointment-stat.stat-confirmed:before{background:#43c58a}
+.appointment-stat.stat-pending:before{background:#f0b64d}
+.appointment-stat.stat-cancelled:before{background:#ef6b6b}
+.appointment-stat.stat-confirmed strong{color:#70d8a8}
+.appointment-stat.stat-pending strong{color:#f3c66f}
+.appointment-stat.stat-cancelled strong{color:#f28a8a}
+.appointments-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid #ffffff15}
+.appointments-toolbar .message{margin:0;font-size:10px;color:#9699a3}
+.appointment-filters{display:flex;gap:5px;flex-wrap:wrap}
+.appointment-filters button{border:1px solid #ffffff18;background:#171a21;color:#b7b8bf;padding:7px 12px;font:10px Vazirmatn;cursor:pointer;transition:.2s}
+.appointment-filters button:hover{border-color:#ff5b3580;color:#fff}
+.appointment-filters button.active{background:#ff5b35;color:#090a0d;border-color:#ff5b35;font-weight:800}
+.appointment-list{display:grid;gap:10px;padding-top:16px}
+.appointment-card{position:relative;padding:18px 19px;background:linear-gradient(110deg,#191c24,#111319);border:1px solid #ffffff13;border-right:2px solid #737783;transition:border-color .2s,transform .2s}
+.appointment-card:hover{transform:translateY(-2px);border-color:#ffffff35}
+.appointment-card.status-confirmed{border-right-color:#43c58a}
+.appointment-card.status-pending{border-right-color:#f0b64d}
+.appointment-card.status-cancelled{border-right-color:#ef6b6b}
+.appointment-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.appointment-service{font-size:14px;color:#f4f1ea;margin:0;font-weight:700}
+.appointment-status{font-size:9px;padding:5px 10px;border:1px solid #777;color:#bbb;white-space:nowrap}
+.appointment-status.status-confirmed{color:#70d8a8;border-color:#43c58a55;background:#43c58a12}
+.appointment-status.status-pending{color:#f3c66f;border-color:#f0b64d55;background:#f0b64d12}
+.appointment-status.status-cancelled{color:#f28a8a;border-color:#ef6b6b55;background:#ef6b6b12}
+.appointment-details{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px}
+.appointment-detail{display:flex;align-items:center;gap:8px;color:#a5a7b0;font-size:10px}
+.appointment-detail-icon{color:#ff805f;font-size:15px}
+.appointment-timing{display:inline-block;margin-top:12px;font-size:9px;color:#a0a2aa}
+.appointment-timing.is-upcoming{color:#ff9a7f}
+.appointment-timing.is-past{color:#858995}
+.appointments-empty{text-align:center;padding:35px 18px;color:#a0a2aa;background:#0d0f14;border:1px dashed #ffffff1c}
+.appointments-empty-mark{display:grid;place-items:center;width:35px;height:35px;margin:0 auto 10px;border:1px solid #ff5b3555;color:#ff805f;font-size:18px}
+.appointments-empty strong{display:block;color:#e8e5df;font-size:12px}
+.appointments-empty p{margin:6px 0 0;font-size:10px;color:#8d909a}
+@media(max-width:620px){
+  .appointment-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .appointment-stat{min-height:98px;padding:12px}
+  .appointment-stat strong{font-size:25px}
+  .appointments-toolbar{align-items:flex-start;flex-direction:column}
+  .appointment-filters{width:100%}
+  .appointment-filters button{flex:1;padding:8px 5px}
+  .appointment-card{padding:15px 13px}
+  .appointment-card-top{align-items:flex-start;flex-direction:column;gap:8px}
+  .appointment-details{gap:9px;flex-direction:column}
+}
