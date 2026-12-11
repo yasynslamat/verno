@@ -1,10 +1,62 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حساب کاربری | متین صحرایی</title><link rel="stylesheet" href="styles.css"><style>
-.account{max-width:900px;margin:55px auto;padding:20px}.account-card{background:#17171b;border:1px solid #ffffff18;padding:28px;margin:20px 0}.account h1{font-size:36px}.account h2{font-size:21px}.account input{display:block;width:100%;padding:13px;margin:8px 0 16px;background:#0b0b0d;border:1px solid #444;color:white;font:14px Vazirmatn}.account label{font-size:12px;color:#ccc}.account button{margin:5px 0}.tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs button{padding:10px 16px;background:#222;color:#eee;border:1px solid #555;cursor:pointer}.tabs button.active{background:#d8b46a;color:#111}.hidden{display:none}.booking-item{padding:16px 0;border-bottom:1px solid #333;line-height:2}.status-label{color:#d8b46a}.message{color:#d8b46a;line-height:2}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.account-grid{grid-template-columns:1fr}}
-</style></head><body><header class="header"><a class="logo" href="index.html"><span>MS</span><b>MATIN SAHRAEI<small>MY ACCOUNT</small></b></a><a class="call" href="index.html#booking">رزرو نوبت</a></header>
-<main class="account"><div class="kicker">CUSTOMER ACCOUNT</div><h1>حساب <em>کاربری</em></h1>
-<section id="authBox" class="account-card"><div class="tabs"><button id="showLogin" class="active" type="button">ورود</button><button id="showSignup" type="button">ساخت حساب</button></div>
-<form id="loginForm"><h2>ورود به حساب</h2><label>ایمیل<input name="email" type="email" required autocomplete="email"></label><label>رمز عبور<input name="password" type="password" required autocomplete="current-password"></label><button class="btn gold" type="submit">ورود</button></form>
-<form id="signupForm" class="hidden"><h2>ساخت حساب جدید</h2><label>نام و نام خانوادگی<input name="name" required minlength="2" autocomplete="name"></label><label>شماره موبایل<input name="phone" type="tel" required autocomplete="tel" placeholder="09xxxxxxxxx"></label><label>ایمیل<input name="email" type="email" required autocomplete="email"></label><label>رمز عبور (حداقل ۸ کاراکتر)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn gold" type="submit">ثبت‌نام و ارسال ایمیل تأیید</button></form><p id="authMessage" class="message" role="status"></p></section>
-<section id="dashboard" class="hidden"><div class="account-card"><div class="account-grid"><div><div class="kicker">WELCOME</div><h2 id="welcome"></h2><p id="userEmail" class="muted"></p></div><div><button id="logout" class="btn outline" type="button">خروج از حساب</button><a class="btn gold" href="index.html#booking">رزرو نوبت جدید</a></div></div></div><div class="account-card"><h2>نوبت‌های من</h2><p id="bookingMessage" class="message"></p><div id="myAppointments"></div></div></section>
-</main><footer><a href="index.html">بازگشت به سایت</a><small>© MATIN SAHRAEI</small></footer>
-<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="account.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>ورود و ثبت‌نام | Verno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+<header class="header auth-header">
+<a class="logo" href="index.html"><span>MS</span><b>MATIN SAHRAEI<small>VERNO / MEN'S GROOMING</small></b></a>
+<a class="call" href="index.html">بازگشت به سایت ↗</a>
+</header>
+<main class="auth-shell">
+<aside class="auth-editorial">
+<div class="auth-editorial-top"><span class="auth-index">VERNO — 01 / 02</span><span class="auth-live"><i></i> PRIVATE CLIENT ACCESS</span></div>
+<div class="auth-art">
+<div class="auth-orbit auth-orbit-one"></div><div class="auth-orbit auth-orbit-two"></div>
+<div class="auth-monogram">V<span>.</span></div>
+<div class="auth-art-caption"><span>MATIN SAHRAEI</span><b>THE ART OF<br>PERSONAL STYLE</b></div>
+</div>
+<div class="auth-editorial-bottom"><div><span class="auth-kicker">YOUR STYLE. YOUR TIME.</span><p>برای تجربه‌ای دقیق‌تر، نوبت‌ها و درخواست‌هایت را در حساب شخصی خودت مدیریت کن.</p></div><span class="auth-side-number">01</span></div>
+</aside>
+<section class="auth-content">
+<div class="auth-content-inner">
+<div class="auth-heading"><span class="kicker">WELCOME TO VERNO</span><h1>ورود به دنیای<br><em>استایل شخصی.</em></h1><p>برای ادامه و مدیریت نوبت‌ها وارد حساب خودت شو.</p></div>
+<section id="authBox" class="auth-card">
+<div class="tabs auth-tabs"><button id="showLogin" class="active" type="button">ورود به حساب</button><button id="showSignup" type="button">ساخت حساب</button></div>
+<form id="loginForm" class="auth-form">
+<h2>خوش برگشتی.</h2><p class="auth-form-note">اطلاعات حسابت رو وارد کن.</p>
+<label>ایمیل<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+<label>رمز عبور<input name="password" type="password" required autocomplete="current-password" placeholder="رمز عبور"></label>
+<button class="btn gold auth-submit" type="submit">ورود به حساب <b>↙</b></button>
+</form>
+<form id="signupForm" class="auth-form hidden">
+<h2>حساب خودت رو بساز.</h2><p class="auth-form-note">فقط چند قدم تا رزرو آنلاین فاصله داری.</p>
+<label>نام و نام خانوادگی<input name="name" required minlength="2" autocomplete="name" placeholder="نام کامل"></label>
+<label>شماره موبایل<input name="phone" type="tel" required autocomplete="tel" placeholder="09xxxxxxxxx"></label>
+<label>ایمیل<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+<label>رمز عبور <small>(حداقل ۸ کاراکتر)</small><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="انتخاب رمز عبور"></label>
+<button class="btn gold auth-submit" type="submit">ساخت حساب کاربری <b>↙</b></button>
+</form>
+<p id="authMessage" class="message auth-message" role="status"></p>
+</section>
+<section id="dashboard" class="hidden auth-dashboard">
+<div class="account-card auth-welcome-card"><div><div class="kicker">YOUR PRIVATE SPACE</div><h2 id="welcome"></h2><p id="userEmail" class="muted"></p></div><div class="auth-dashboard-actions"><button id="logout" class="btn outline" type="button">خروج از حساب</button><a class="btn gold" href="index.html#booking">رزرو نوبت جدید ↙</a></div></div>
+<div class="account-card auth-appointments"><div class="auth-appointments-head"><h2>نوبت‌های من</h2><span class="auth-kicker">APPOINTMENT HISTORY</span></div><p id="bookingMessage" class="message"></p><div id="myAppointments"></div></div>
+</section>
+<div class="auth-footnote"><span>SECURE CLIENT AREA</span><span>© MATIN SAHRAEI / VERNO</span></div>
+</div>
+</section>
+</main>
+<footer class="auth-footer"><a href="index.html">بازگشت به صفحه اصلی</a><small>PRECISION • STYLE • DETAIL</small></footer>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="account.js"></script>
+</body>
+</html>
