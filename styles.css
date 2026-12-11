@@ -212,3 +212,12 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
   .appointment-card-top{align-items:flex-start;flex-direction:column;gap:8px}
   .appointment-details{gap:9px;flex-direction:column}
 }
+
+
+/* Header authentication actions */
+.header nav .nav-auth{display:flex;align-items:center;gap:9px}
+.header nav .nav-auth-link{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:8px 16px;border:1px solid #ff5b3580;color:#ff8a6e;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+.header nav .nav-auth-link:hover{background:#ff5b35;color:#090a0d;border-color:#ff5b35}
+.header nav .nav-auth-signup{background:#ff5b35;color:#090a0d;border-color:#ff5b35;font-weight:800}
+.header nav .nav-auth-signup:hover{background:#ff7656;border-color:#ff7656}
+@media(max-width:800px){.header nav .nav-auth{align-items:stretch;flex-direction:column;gap:9px;width:100%}.header nav .nav-auth-link{width:100%;min-height:42px}}
