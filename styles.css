@@ -95,3 +95,13 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(max-width:800px){.header nav{background:#0d0f14;border-color:#ffffff18}.hero{min-height:870px;padding:60px 7vw 70px}.hero:before{background-size:100% 100%,100% 58px}.hero-visual{height:310px}.ring{width:240px}.monogram{font-size:78px}.section{padding:75px 7vw}.about:after{font-size:100px}.tile{height:260px}}
 @media(max-width:480px){.hero{min-height:850px}.hero-tags{width:auto}.tile{height:250px}.booking h2{font-size:43px}.closing h2{font-size:44px}}
+
+/* Account-required booking gate */
+[hidden]{display:none!important}
+.booking-gate{max-width:560px;align-self:center;padding:38px 34px;background:linear-gradient(145deg,#171a22,#0b0c10);border:1px solid #ff5b3555;box-shadow:0 25px 80px #0008,0 0 45px #ff5b3510;position:relative;overflow:hidden}
+.booking-gate:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ff5b352b;border-radius:50%;left:-80px;top:-90px;box-shadow:0 0 0 18px #ff5b3508,0 0 0 38px #ff5b3505;pointer-events:none}
+.gate-mark{width:48px;height:48px;display:grid;place-items:center;background:var(--accent);color:#090a0d;font:900 18px Georgia;margin-bottom:25px;box-shadow:0 0 25px #ff5b3540}
+.booking-gate h3{font-size:25px;line-height:1.6;margin:12px 0;color:#f4f1ea}
+.booking-gate p{font-size:13px;line-height:2.2;color:#a2a3aa;margin:0 0 24px}
+.booking-gate .btn{width:100%}
+@media(max-width:800px){.booking-gate{max-width:none;padding:30px 24px}}
