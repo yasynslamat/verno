@@ -12,19 +12,57 @@ let db=null;
 let slotRequest=0;
 let currentUser=null;
 
-serviceList.innerHTML=cfg.SERVICES.map((service,index)=>`
-  <article class="service">
-    <span class="num">0${index+1} / SERVICE</span>
-    <h3>${service.name}</h3>
-    <p>${service.description}</p>
-    <strong>${toman(service.price)}</strong>
-    <p>مدت تقریبی: ${cfg.SLOT_MINUTES} دقیقه</p>
-  </article>
-`).join('');
+let activeServices=Array.isArray(cfg.SERVICES)?cfg.SERVICES:[];
+function renderServiceCatalog(){
+  serviceList.replaceChildren();
+  serviceSelect.replaceChildren();
+  const placeholder=document.createElement('option');
+  placeholder.value='';
+  placeholder.textContent='انتخاب خدمت';
+  serviceSelect.append(placeholder);
 
-serviceSelect.innerHTML='<option value="">انتخاب خدمت</option>'+cfg.SERVICES.map(service=>
-  `<option value="${service.id}">${service.name} — ${toman(service.price)}</option>`
-).join('');
+  activeServices.forEach((service,index)=>{
+    const card=document.createElement('article');
+    card.className='service';
+    const number=document.createElement('span');
+    number.className='num';
+    number.textContent=String(index+1).padStart(2,'0')+' / SERVICE';
+    const name=document.createElement('h3');
+    name.textContent=service.name;
+    const description=document.createElement('p');
+    description.textContent=service.description||'';
+    const price=document.createElement('strong');
+    price.textContent=toman(service.price);
+    const duration=document.createElement('p');
+    duration.textContent='مدت تقریبی: '+(service.duration_minutes||cfg.SLOT_MINUTES)+' دقیقه';
+    card.append(number,name,description,price,duration);
+    serviceList.append(card);
+
+    const option=document.createElement('option');
+    option.value=service.id;
+    option.textContent=service.name+' — '+toman(service.price);
+    serviceSelect.append(option);
+  });
+  serviceSelect.value='';
+}
+renderServiceCatalog();
+
+async function loadServiceCatalog(){
+  if(!db)return;
+  const {data,error}=await db.from('services')
+    .select('id,name,description,price,duration_minutes,active,sort_order')
+    .eq('active',true)
+    .order('sort_order',{ascending:true})
+    .order('name',{ascending:true});
+  if(error){
+    console.error('Service catalog could not be loaded:',error);
+    const notice=document.querySelector('#servicesStatus');
+    if(notice)notice.textContent='نمایش فهرست پیش‌فرض؛ برای فعال‌شدن مدیریت خدمات، migration خدمات در Supabase اجرا شود.';
+    return;
+  }
+  activeServices=data||[];
+  renderServiceCatalog();
+}
 
 if(window.jalaliDatepicker){
   window.jalaliDatepicker.startWatch({
@@ -68,6 +106,7 @@ function setBookingAccess(user){
 
 if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
   db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  loadServiceCatalog();
   db.auth.onAuthStateChange((event,session)=>setBookingAccess(session?.user||null));
   db.auth.getUser().then(({data,error})=>{
     if(error)console.error(error);
@@ -160,7 +199,7 @@ async function makeSlots(){
     const minute=String(minutes%60).padStart(2,'0');
     const value=hour+':'+minute;
     const start=tehranDate(dateInput.value,value);
-    const end=new Date(start.getTime()+cfg.SLOT_MINUTES*60000);
+    const end=new Date(start.getTime()+(service.duration_minutes||cfg.SLOT_MINUTES)*60000);
 
     if(dateInput.value===tehranToday()&&start<=now)continue;
     if(db&&overlaps(start,end,booked))continue;
@@ -195,7 +234,7 @@ form.addEventListener('submit',async event=>{
   }
 
   const values=new FormData(form);
-  const service=cfg.SERVICES.find(item=>item.id===values.get('service'));
+  const service=activeServices.find(item=>item.id===values.get('service'));
   const date=String(values.get('date')||'');
   const time=String(values.get('time')||'');
 
