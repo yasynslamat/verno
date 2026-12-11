@@ -86,6 +86,35 @@
         <p id="adminStatus" class="admin-feedback" role="status" aria-live="polite">در حال دریافت نوبت‌ها…</p>
         <div id="appointments" class="admin-appointment-list" aria-live="polite"></div>
       </section>
+
+      <section class="admin-services">
+        <div class="admin-section-heading">
+          <div>
+            <div class="admin-eyebrow">SERVICE CATALOG / 02</div>
+            <h2>مدیریت خدمات آرایشگاه</h2>
+          </div>
+          <span id="servicesTotal" class="admin-total">۰ خدمت</span>
+        </div>
+        <p class="admin-service-intro">تغییرات این بخش مستقیماً در فهرست خدمات و فرم رزرو سایت نمایش داده می‌شود.</p>
+        <form id="serviceForm" class="admin-service-form">
+          <input id="serviceId" type="hidden">
+          <div class="admin-service-form-heading">
+            <strong id="serviceFormTitle">افزودن خدمت جدید</strong>
+            <button id="serviceFormReset" class="admin-text-button" type="button">پاک‌کردن فرم</button>
+          </div>
+          <div class="admin-service-fields">
+            <label>نام خدمت<input id="serviceName" type="text" maxlength="90" required placeholder="مثلاً کوتاهی مو"></label>
+            <label>قیمت (تومان)<input id="servicePrice" type="number" min="0" step="1000" required placeholder="مثلاً ۲۵۰۰۰۰"></label>
+            <label>مدت (دقیقه)<input id="serviceDuration" type="number" min="10" max="240" step="5" required value="40"></label>
+            <label class="admin-service-description">توضیحات خدمت<input id="serviceDescription" type="text" maxlength="180" placeholder="توضیح کوتاه درباره خدمت"></label>
+          </div>
+          <div class="admin-service-form-actions">
+            <button id="saveService" class="admin-primary" type="submit">ذخیره خدمت <span>↙</span></button>
+            <p id="serviceFeedback" class="admin-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div id="servicesList" class="admin-services-list" aria-live="polite"></div>
+      </section>
       <footer class="admin-footer"><span>VERNO / MATIN SAHRAEI</span><a href="index.html">مشاهده وب‌سایت ↗</a></footer>
     </section>
   </main>
