@@ -233,6 +233,176 @@ async function updateAppointmentStatus(appointmentId,status,button){
   }
 }
 
+
+let services=[];
+let serviceBusy=false;
+
+function setServiceFeedback(message,type=''){
+  const feedback=$('#serviceFeedback');
+  feedback.textContent=message;
+  feedback.dataset.state=type;
+}
+
+function resetServiceForm(){
+  $('#serviceForm').reset();
+  $('#serviceId').value='';
+  $('#serviceDuration').value='40';
+  $('#serviceFormTitle').textContent='افزودن خدمت جدید';
+  $('#saveService').innerHTML='ذخیره خدمت <span>↙</span>';
+  setServiceFeedback('');
+}
+
+function formatToman(value){
+  return new Intl.NumberFormat('fa-IR').format(value)+' تومان';
+}
+
+function renderServices(){
+  const list=$('#servicesList');
+  list.replaceChildren();
+  $('#servicesTotal').textContent=new Intl.NumberFormat('fa-IR').format(services.length)+' خدمت';
+  if(!services.length){
+    const empty=document.createElement('div');
+    empty.className='admin-empty';
+    empty.textContent='هنوز خدمتی ثبت نشده است.';
+    list.append(empty);
+    return;
+  }
+
+  services.forEach(service=>{
+    const card=document.createElement('article');
+    card.className='admin-service-card'+(service.active?'':' is-inactive');
+    const info=document.createElement('div');
+    info.className='admin-service-info';
+    const title=document.createElement('div');
+    title.className='admin-service-title';
+    const name=document.createElement('h3');
+    name.textContent=service.name;
+    const state=document.createElement('span');
+    state.className='admin-service-state'+(service.active?' is-active':'');
+    state.textContent=service.active?'فعال':'غیرفعال';
+    title.append(name,state);
+    const description=document.createElement('p');
+    description.textContent=service.description||'بدون توضیحات';
+    const meta=document.createElement('div');
+    meta.className='admin-service-meta';
+    const price=document.createElement('strong');
+    price.textContent=formatToman(service.price);
+    const duration=document.createElement('span');
+    duration.textContent=new Intl.NumberFormat('fa-IR').format(service.duration_minutes)+' دقیقه';
+    meta.append(price,duration);
+    info.append(title,description,meta);
+
+    const actions=document.createElement('div');
+    actions.className='admin-service-actions';
+    const edit=document.createElement('button');
+    edit.type='button';
+    edit.className='admin-action is-neutral';
+    edit.textContent='ویرایش';
+    edit.addEventListener('click',()=>editService(service));
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='admin-action '+(service.active?'is-cancel':'is-confirm');
+    toggle.textContent=service.active?'غیرفعال‌کردن':'فعال‌کردن';
+    toggle.addEventListener('click',()=>toggleService(service,toggle));
+    actions.append(edit,toggle);
+    card.append(info,actions);
+    list.append(card);
+  });
+}
+
+function editService(service){
+  $('#serviceId').value=service.id;
+  $('#serviceName').value=service.name;
+  $('#serviceDescription').value=service.description||'';
+  $('#servicePrice').value=service.price;
+  $('#serviceDuration').value=service.duration_minutes;
+  $('#serviceFormTitle').textContent='ویرایش خدمت';
+  $('#saveService').textContent='ذخیره تغییرات';
+  setServiceFeedback('در حال ویرایش: '+service.name);
+  $('#serviceName').focus();
+  $('#serviceForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function loadServices(){
+  if(!db||serviceBusy)return;
+  serviceBusy=true;
+  setServiceFeedback('در حال دریافت فهرست خدمات…');
+  try{
+    const {data,error}=await db.from('services')
+      .select('id,name,description,price,duration_minutes,active,sort_order')
+      .order('sort_order',{ascending:true})
+      .order('name',{ascending:true});
+    if(error)throw error;
+    services=data||[];
+    renderServices();
+    setServiceFeedback('فهرست خدمات بروزرسانی شد.','success');
+  }catch(error){
+    setServiceFeedback('دریافت خدمات انجام نشد. ابتدا migration خدمات را در Supabase اجرا کن.','error');
+  }finally{
+    serviceBusy=false;
+  }
+}
+
+$('#serviceForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!db)return;
+  const button=$('#saveService');
+  if(button.disabled)return;
+  const id=$('#serviceId').value;
+  const name=$('#serviceName').value.trim();
+  const description=$('#serviceDescription').value.trim();
+  const price=Number($('#servicePrice').value);
+  const duration=Number($('#serviceDuration').value);
+  if(!name||!Number.isSafeInteger(price)||price<0||!Number.isInteger(duration)||duration<10||duration>240){
+    setServiceFeedback('نام، قیمت معتبر و مدت بین ۱۰ تا ۲۴۰ دقیقه وارد کن.','error');
+    return;
+  }
+
+  button.disabled=true;
+  setServiceFeedback('در حال ذخیره خدمت…');
+  try{
+    const payload={
+      name,
+      description,
+      price,
+      duration_minutes:duration
+    };
+    let result;
+    if(id){
+      result=await db.from('services').update(payload).eq('id',id);
+    }else{
+      payload.id=crypto.randomUUID();
+      payload.active=true;
+      payload.sort_order=services.length?Math.max(...services.map(item=>item.sort_order||0))+1:1;
+      result=await db.from('services').insert(payload);
+    }
+    if(result.error)throw result.error;
+    resetServiceForm();
+    await loadServices();
+    setServiceFeedback(id?'تغییرات خدمت ذخیره شد.':'خدمت جدید اضافه شد.','success');
+  }catch(error){
+    setServiceFeedback('ذخیره انجام نشد. دسترسی مدیر و اجرای migration را بررسی کن.','error');
+  }finally{
+    button.disabled=false;
+  }
+});
+
+async function toggleService(service,button){
+  if(!db||button.disabled)return;
+  button.disabled=true;
+  try{
+    const {error}=await db.from('services').update({active:!service.active}).eq('id',service.id);
+    if(error)throw error;
+    await loadServices();
+    setServiceFeedback(service.active?'خدمت غیرفعال شد و از رزرو جدید حذف شد.':'خدمت دوباره فعال شد.','success');
+  }catch(error){
+    setServiceFeedback('تغییر وضعیت خدمت انجام نشد. دسترسی دیتابیس را بررسی کن.','error');
+    button.disabled=false;
+  }
+}
+
+$('#serviceFormReset').addEventListener('click',resetServiceForm);
+
 async function showDashboard(user){
   if(!isAdmin(user)){
     await db.auth.signOut();
@@ -241,7 +411,7 @@ async function showDashboard(user){
   }
   $('#loginBox').classList.add('hidden');
   $('#dashboard').classList.remove('hidden');
-  await loadAppointments();
+  await Promise.all([loadAppointments(),loadServices()]);
 }
 
 $('#loginForm').addEventListener('submit',async event=>{
