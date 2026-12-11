@@ -221,3 +221,32 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
 .header nav .nav-auth-signup{background:#ff5b35;color:#090a0d;border-color:#ff5b35;font-weight:800}
 .header nav .nav-auth-signup:hover{background:#ff7656;border-color:#ff7656}
 @media(max-width:800px){.header nav .nav-auth{align-items:stretch;flex-direction:column;gap:9px;width:100%}.header nav .nav-auth-link{width:100%;min-height:42px}}
+
+
+/* Desktop: place account actions beside the contact button */
+@media(min-width:801px){
+  .header nav .nav-auth,
+  .header nav #navAccount{
+    position:absolute;
+    left:calc(7vw + 145px);
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .header nav #navAccount{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:38px;
+    padding:8px 16px;
+    border:1px solid #ff5b3580;
+    color:#ff8a6e;
+    font-size:12px;
+  }
+}
+@media(max-width:800px){
+  .header nav .nav-auth,
+  .header nav #navAccount{
+    position:static;
+    transform:none;
+  }
+}
