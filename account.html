@@ -48,7 +48,28 @@
 </section>
 <section id="dashboard" class="hidden auth-dashboard">
 <div class="account-card auth-welcome-card"><div><div class="kicker">YOUR PRIVATE SPACE</div><h2 id="welcome"></h2><p id="userEmail" class="muted"></p></div><div class="auth-dashboard-actions"><button id="logout" class="btn outline" type="button">خروج از حساب</button><a class="btn gold" href="index.html#booking">رزرو نوبت جدید ↙</a></div></div>
-<div class="account-card"><div class="auth-appointments-head"><h2>نوبت‌های من</h2><span class="auth-kicker">APPOINTMENT HISTORY</span></div><p id="bookingMessage" class="message"></p><div id="myAppointments"></div></div>
+<section class="account-card appointments-panel" aria-labelledby="appointmentsTitle">
+  <div class="auth-appointments-head">
+    <div><span class="auth-kicker">YOUR APPOINTMENTS</span><h2 id="appointmentsTitle">نوبت‌های من</h2></div>
+    <span id="appointmentsTotal" class="appointments-total">۰ نوبت</span>
+  </div>
+  <div class="appointment-stats" aria-label="خلاصه وضعیت نوبت‌ها">
+    <div class="appointment-stat stat-all"><span>همه نوبت‌ها</span><strong id="countAll">۰</strong><small>مجموع درخواست‌ها</small></div>
+    <div class="appointment-stat stat-confirmed"><span>تأیید شده</span><strong id="countConfirmed">۰</strong><small>آماده مراجعه</small></div>
+    <div class="appointment-stat stat-pending"><span>در انتظار</span><strong id="countPending">۰</strong><small>نیازمند بررسی</small></div>
+    <div class="appointment-stat stat-cancelled"><span>لغو شده</span><strong id="countCancelled">۰</strong><small>درخواست‌های لغوشده</small></div>
+  </div>
+  <div class="appointments-toolbar">
+    <p id="bookingMessage" class="message" role="status">در حال دریافت نوبت‌ها…</p>
+    <div class="appointment-filters" role="group" aria-label="فیلتر نوبت‌ها">
+      <button type="button" class="active" data-filter="all" aria-pressed="true">همه</button>
+      <button type="button" data-filter="confirmed" aria-pressed="false">تأییدشده</button>
+      <button type="button" data-filter="pending" aria-pressed="false">در انتظار</button>
+      <button type="button" data-filter="cancelled" aria-pressed="false">لغوشده</button>
+    </div>
+  </div>
+  <div id="myAppointments" class="appointment-list" aria-live="polite"></div>
+</section>
 </section>
 <div class="auth-footnote"><span>SECURE CLIENT AREA</span><span>© MATIN SAHRAEI / VERNO</span></div>
 </div>
