@@ -4,35 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090c">
+  <meta name="description" content="پنل مدیریت نوبت‌های متین صحرایی">
   <title>پنل مدیریت | متین صحرایی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <main class="admin">
-    <a class="logo" href="index.html">
-      <span>MS</span>
-      <b>MATIN SAHRAEI<small>ADMIN PANEL</small></b>
-    </a>
-    <h1>مدیریت نوبت‌ها</h1>
+<body class="admin-body">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="logo" href="index.html" aria-label="بازگشت به سایت">
+        <span>MS</span>
+        <b>MATIN SAHRAEI<small>VERNO / ADMINISTRATION</small></b>
+      </a>
+      <span class="admin-header-label"><i></i> MANAGEMENT CONSOLE</span>
+    </header>
 
-    <section class="adminbox" id="loginBox">
-      <p>ورود مدیر با ایمیل و رمز عبور Supabase</p>
-      <input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username">
-      <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
-      <button id="login" type="button">ورود</button>
-      <p id="loginStatus" class="muted" role="status"></p>
+    <section id="loginBox" class="admin-login">
+      <div class="admin-eyebrow">PRIVATE ACCESS / 01</div>
+      <h1>ورود به <em>پنل مدیریت.</em></h1>
+      <p class="admin-intro">برای مدیریت درخواست‌های رزرو، وارد حساب مدیر شو.</p>
+      <form id="loginForm" class="admin-login-form">
+        <label for="email">ایمیل مدیر</label>
+        <input id="email" type="email" required autocomplete="username" placeholder="ایمیل مدیر">
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" required autocomplete="current-password" placeholder="رمز عبور">
+        <button id="login" class="admin-primary" type="submit">ورود به پنل <span>↙</span></button>
+      </form>
+      <p id="loginStatus" class="admin-feedback" role="status" aria-live="polite"></p>
+      <a class="admin-back-link" href="index.html">← بازگشت به وب‌سایت</a>
     </section>
 
-    <section id="dashboard" class="hidden">
-      <div class="adminbox">
-        <button id="refresh" type="button">بروزرسانی نوبت‌ها</button>
-        <button id="logout" type="button">خروج</button>
-        <p id="adminStatus" class="muted" role="status"></p>
+    <section id="dashboard" class="admin-dashboard hidden">
+      <div class="admin-page-heading">
+        <div>
+          <div class="admin-eyebrow">OVERVIEW / 01</div>
+          <h1>داشبورد <em>مدیریت.</em></h1>
+          <p>نمای کلی نوبت‌ها و درخواست‌های مشتریان</p>
+        </div>
+        <div class="admin-heading-actions">
+          <button id="refresh" class="admin-secondary" type="button">↻ بروزرسانی</button>
+          <button id="logout" class="admin-logout" type="button">خروج از حساب</button>
+        </div>
       </div>
-      <div class="adminbox">
-        <h2>درخواست‌ها</h2>
-        <div id="appointments"></div>
+
+      <div class="admin-welcome-line">
+        <span><i></i> اتصال مدیر برقرار است</span>
+        <span id="lastUpdated">هنوز بروزرسانی نشده</span>
       </div>
+
+      <section class="admin-stats" aria-label="آمار نوبت‌ها">
+        <article class="admin-stat stat-total"><span>کل درخواست‌ها</span><strong id="countAll">۰</strong><small>تمام نوبت‌های ثبت‌شده</small></article>
+        <article class="admin-stat stat-today"><span>نوبت‌های امروز</span><strong id="countToday">۰</strong><small>بر اساس زمان تهران</small></article>
+        <article class="admin-stat stat-pending"><span>در انتظار بررسی</span><strong id="countPending">۰</strong><small>نیازمند اقدام مدیر</small></article>
+        <article class="admin-stat stat-confirmed"><span>تأییدشده</span><strong id="countConfirmed">۰</strong><small>نوبت‌های تأییدشده</small></article>
+      </section>
+
+      <section class="admin-appointments">
+        <div class="admin-section-heading">
+          <div>
+            <div class="admin-eyebrow">APPOINTMENT CONTROL</div>
+            <h2>مدیریت نوبت‌ها</h2>
+          </div>
+          <span id="appointmentsTotal" class="admin-total">۰ درخواست</span>
+        </div>
+
+        <div class="admin-toolbar">
+          <label class="admin-search" for="appointmentSearch">
+            <span>⌕</span>
+            <input id="appointmentSearch" type="search" placeholder="جست‌وجوی نام یا شماره تماس..." autocomplete="off">
+          </label>
+          <div class="admin-filters" role="group" aria-label="فیلتر وضعیت نوبت‌ها">
+            <button type="button" class="active" data-filter="all" aria-pressed="true">همه</button>
+            <button type="button" data-filter="pending" aria-pressed="false">در انتظار</button>
+            <button type="button" data-filter="confirmed" aria-pressed="false">تأییدشده</button>
+            <button type="button" data-filter="cancelled" aria-pressed="false">لغوشده</button>
+          </div>
+        </div>
+
+        <p id="adminStatus" class="admin-feedback" role="status" aria-live="polite">در حال دریافت نوبت‌ها…</p>
+        <div id="appointments" class="admin-appointment-list" aria-live="polite"></div>
+      </section>
+      <footer class="admin-footer"><span>VERNO / MATIN SAHRAEI</span><a href="index.html">مشاهده وب‌سایت ↗</a></footer>
     </section>
   </main>
 
