@@ -39,8 +39,17 @@ if(window.jalaliDatepicker){
   });
 }
 
+function setNavigationAuth(user){
+  const navAuth=document.querySelector("#navAuth");
+  const navAccount=document.querySelector("#navAccount");
+  const loggedIn=!!user;
+  navAuth.hidden=loggedIn;
+  navAccount.hidden=!loggedIn;
+}
+
 function setBookingAccess(user){
   currentUser=user||null;
+  setNavigationAuth(currentUser);
   const allowed=!!currentUser;
   form.hidden=!allowed;
   bookingGate.hidden=allowed;
