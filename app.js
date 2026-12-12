@@ -323,53 +323,6 @@ document.addEventListener('click',event=>{
   if(mainNav.classList.contains('open')&&!mainNav.contains(event.target)&&!menuButton.contains(event.target))closeMobileMenu();
 });
 
-const revealTargets=document.querySelectorAll(
-  '.hero-copy,.hero-visual,.about > *,#services .section-head,.service,#gallery .section-head,.portrait-card,.portrait-note,.booking > *, .closing > *'
-);
-revealTargets.forEach((element,index)=>{
-  element.classList.add('reveal');
-  if(element.matches('.service,.portrait-card'))element.style.setProperty('--reveal-delay',Math.min(index%4,3)*90+'ms');
-});
-let revealObserver=null;
-const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealFallback=()=>revealTargets.forEach(element=>element.classList.add('is-visible'));
-
-if(!reduceMotion&&'IntersectionObserver' in window){
-  try{
-    revealObserver=new IntersectionObserver((entries,observer)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting||entry.intersectionRatio>0){
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },{threshold:0,rootMargin:'0px 0px -8% 0px'});
-    revealTargets.forEach(element=>revealObserver.observe(element));
-    document.documentElement.classList.add('verno-reveal-ready');
-    window.setTimeout(revealFallback,2200);
-  }catch(error){
-    revealObserver=null;
-    revealFallback();
-  }
-}else{
-  revealFallback();
-}
-const servicesRevealObserver=new MutationObserver(records=>{
-  records.forEach(record=>{
-    record.addedNodes.forEach(node=>{
-      if(node.nodeType!==1)return;
-      const cards=node.matches('.service')?[node]:[...node.querySelectorAll('.service')];
-      cards.forEach((card,index)=>{
-        card.classList.add('reveal');
-        card.style.setProperty('--reveal-delay',Math.min(index,3)*90+'ms');
-        if(revealObserver){revealObserver.observe(card);window.setTimeout(()=>card.classList.add('is-visible'),2200);}
-        else card.classList.add('is-visible');
-      });
-    });
-  });
-});
-servicesRevealObserver.observe(serviceList,{childList:true,subtree:true});
-
 const lightbox=document.querySelector('#lightbox');
 const lightboxImage=document.querySelector('#lightboxImage');
 const lightboxCaption=document.querySelector('#lightboxCaption');
