@@ -363,3 +363,32 @@ footer{background:#08090c;border-color:#ffffff16;color:#898d98}
 .admin-service-actions{display:flex;gap:7px;flex-wrap:wrap}
 @media(max-width:700px){.admin-services{padding:18px 12px}.admin-service-fields{grid-template-columns:1fr 1fr}.admin-service-description{grid-column:1/-1}}
 @media(max-width:520px){.admin-service-card{align-items:flex-start;flex-direction:column}.admin-service-actions{width:100%}.admin-service-actions .admin-action{flex:1}.admin-service-form-actions{align-items:flex-start;flex-direction:column}.admin-service-fields{grid-template-columns:1fr 1fr}}
+
+
+/* Matin's portrait photography */
+.hero-visual{min-width:0;min-height:0;display:flex;justify-content:center;align-items:center;padding:34px 7% 55px}
+.hero-portrait{position:relative;width:min(100%,410px);margin:0;aspect-ratio:4/5;overflow:hidden;background:#111;border:1px solid #c5a66a55;box-shadow:0 28px 80px #0009}
+.hero-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090ce8 0%,transparent 38%),linear-gradient(135deg,#c5a66a18,transparent 45%);pointer-events:none}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:grayscale(100%);transition:transform .7s ease}
+.hero-portrait:hover img{transform:scale(1.035)}
+.hero-portrait figcaption{position:absolute;z-index:1;right:22px;bottom:20px;left:22px;display:flex;flex-direction:column;gap:5px;color:#f4f0e8;direction:ltr;text-align:left}
+.hero-portrait figcaption span{font:700 13px Georgia;letter-spacing:2.5px}
+.hero-portrait figcaption small{font:9px Georgia;letter-spacing:2px;color:#c5a66a}
+.hero-visual .seal{z-index:2;bottom:22px;right:0}
+.about{grid-template-columns:.55fr 1fr 1fr .8fr;align-items:center}
+.about-photo{height:250px;overflow:hidden;border:1px solid #c5a66a55;background:#111}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(100%)}
+@media(max-width:800px){
+ .hero-visual{padding:28px 10% 65px}
+ .hero-portrait{width:min(100%,390px);aspect-ratio:4/5}
+ .hero-visual .seal{right:2%;bottom:35px}
+ .about{grid-template-columns:.5fr 1fr;gap:18px}
+ .about-photo{height:260px;grid-column:2}
+}
+@media(max-width:560px){
+ .hero-visual{padding:20px 7% 60px}
+ .hero-portrait{width:min(100%,340px)}
+ .hero-visual .seal{right:0;bottom:28px}
+ .about{grid-template-columns:1fr;gap:12px}
+ .about-photo{height:320px;grid-column:auto;max-width:100%}
+}
