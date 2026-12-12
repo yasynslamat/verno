@@ -330,8 +330,10 @@ revealTargets.forEach((element,index)=>{
   element.classList.add('reveal');
   if(element.matches('.service,.portrait-card'))element.style.setProperty('--reveal-delay',Math.min(index%4,3)*90+'ms');
 });
-if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const revealObserver=new IntersectionObserver((entries,observer)=>{
+let revealObserver=null;
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!reduceMotion){
+  revealObserver=new IntersectionObserver((entries,observer)=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
         entry.target.classList.add('is-visible');
@@ -343,6 +345,21 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
 }else{
   revealTargets.forEach(element=>element.classList.add('is-visible'));
 }
+const servicesRevealObserver=new MutationObserver(records=>{
+  records.forEach(record=>{
+    record.addedNodes.forEach(node=>{
+      if(node.nodeType!==1)return;
+      const cards=node.matches('.service')?[node]:[...node.querySelectorAll('.service')];
+      cards.forEach((card,index)=>{
+        card.classList.add('reveal');
+        card.style.setProperty('--reveal-delay',Math.min(index,3)*90+'ms');
+        if(revealObserver)revealObserver.observe(card);
+        else card.classList.add('is-visible');
+      });
+    });
+  });
+});
+servicesRevealObserver.observe(serviceList,{childList:true,subtree:true});
 
 const lightbox=document.querySelector('#lightbox');
 const lightboxImage=document.querySelector('#lightboxImage');
