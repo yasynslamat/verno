@@ -304,12 +304,89 @@ form.addEventListener('submit',async event=>{
   }
 });
 
-document.querySelector('#hamb').addEventListener('click',()=>{
-  const nav=document.querySelector('#nav');
-  nav.classList.toggle('open');
-  document.querySelector('#hamb').setAttribute('aria-expanded',nav.classList.contains('open'));
+const menuButton=document.querySelector('#hamb');
+const mainNav=document.querySelector('#nav');
+
+function closeMobileMenu(){
+  mainNav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.setAttribute('aria-label','باز کردن منو');
+}
+menuButton.addEventListener('click',()=>{
+  const isOpen=mainNav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(isOpen));
+  menuButton.setAttribute('aria-label',isOpen?'بستن منو':'باز کردن منو');
+});
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMobileMenu));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileMenu();});
+document.addEventListener('click',event=>{
+  if(mainNav.classList.contains('open')&&!mainNav.contains(event.target)&&!menuButton.contains(event.target))closeMobileMenu();
 });
 
-document.querySelectorAll('#nav a').forEach(link=>
-  link.addEventListener('click',()=>document.querySelector('#nav').classList.remove('open'))
+const revealTargets=document.querySelectorAll(
+  '.hero-copy,.hero-visual,.about > *,#services .section-head,.service,#gallery .section-head,.portrait-card,.portrait-note,.booking > *, .closing > *'
 );
+revealTargets.forEach((element,index)=>{
+  element.classList.add('reveal');
+  if(element.matches('.service,.portrait-card'))element.style.setProperty('--reveal-delay',Math.min(index%4,3)*90+'ms');
+});
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const revealObserver=new IntersectionObserver((entries,observer)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(element=>revealObserver.observe(element));
+}else{
+  revealTargets.forEach(element=>element.classList.add('is-visible'));
+}
+
+const lightbox=document.querySelector('#lightbox');
+const lightboxImage=document.querySelector('#lightboxImage');
+const lightboxCaption=document.querySelector('#lightboxCaption');
+const lightboxCount=document.querySelector('#lightboxCount');
+const galleryPhotos=[
+  {src:'assets/matin-portrait-1.webp',alt:'پرتره سیاه‌وسفید متین صحرایی',caption:'MATIN SAHRAEI — THE BARBER'},
+  {src:'assets/matin-portrait-2.webp',alt:'پرتره دوم سیاه‌وسفید متین صحرایی',caption:'MATIN SAHRAEI — PERSONAL STYLE'}
+];
+let activePhoto=0;
+let lastLightboxTrigger=null;
+function showLightboxPhoto(index){
+  activePhoto=(index+galleryPhotos.length)%galleryPhotos.length;
+  const photo=galleryPhotos[activePhoto];
+  lightboxImage.src=photo.src;
+  lightboxImage.alt=photo.alt;
+  lightboxCaption.textContent=photo.caption;
+  lightboxCount.textContent=String(activePhoto+1).padStart(2,'0')+' / '+String(galleryPhotos.length).padStart(2,'0');
+}
+function openLightbox(index,trigger){
+  lastLightboxTrigger=trigger;
+  showLightboxPhoto(index);
+  lightbox.classList.add('is-open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.classList.add('lightbox-open');
+  lightbox.querySelector('.lightbox-close').focus();
+}
+function closeLightbox(){
+  lightbox.classList.remove('is-open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lightbox-open');
+  lightboxImage.removeAttribute('src');
+  if(lastLightboxTrigger)lastLightboxTrigger.focus();
+}
+document.querySelectorAll('[data-lightbox]').forEach(button=>{
+  button.addEventListener('click',()=>openLightbox(Number(button.dataset.lightbox),button));
+});
+lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);
+lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>showLightboxPhoto(activePhoto-1));
+lightbox.querySelector('.lightbox-next').addEventListener('click',()=>showLightboxPhoto(activePhoto+1));
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',event=>{
+  if(!lightbox.classList.contains('is-open'))return;
+  if(event.key==='Escape')closeLightbox();
+  if(event.key==='ArrowLeft')showLightboxPhoto(activePhoto+1);
+  if(event.key==='ArrowRight')showLightboxPhoto(activePhoto-1);
+});
