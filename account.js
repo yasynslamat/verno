@@ -1,4 +1,8 @@
-const cfg=window.APP_CONFIG,db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const cfg=window.APP_CONFIG;
+const ADMIN_EMAIL=String(cfg.ADMIN_EMAIL||'').toLowerCase();
+const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{
+  auth:{storageKey:cfg.AUTH_STORAGE_KEYS.CUSTOMER}
+});
 const $=s=>document.querySelector(s),authBox=$('#authBox'),dashboard=$('#dashboard'),message=$('#authMessage');
 function setTab(tab){const login=tab==='login';$('#loginForm').classList.toggle('hidden',!login);$('#signupForm').classList.toggle('hidden',login);$('#showLogin').classList.toggle('active',login);$('#showSignup').classList.toggle('active',!login);message.textContent='';}
 $('#showLogin').onclick=()=>setTab('login');$('#showSignup').onclick=()=>setTab('signup');
@@ -10,6 +14,11 @@ $('#loginForm').addEventListener('submit',async e=>{
   message.textContent='در حال ورود…';
   const {data,error}=await db.auth.signInWithPassword({email,password:f.get('password')});
   if(error){message.textContent='ایمیل یا رمز عبور صحیح نیست.';return;}
+  if(data.user?.email?.toLowerCase()===ADMIN_EMAIL){
+    await db.auth.signOut();
+    message.textContent='حساب مدیریت فقط از طریق پنل مدیریت قابل ورود است.';
+    return;
+  }
   if(!data.user.email_confirmed_at){await db.auth.signOut();message.textContent='ابتدا ایمیلت را تأیید کن و سپس وارد شو.';return;}
   if(new URLSearchParams(location.search).get('next')==='booking'){location.replace('index.html#booking');return;}
   await render(data.user);
@@ -226,6 +235,7 @@ $('#logout').onclick=async()=>{await db.auth.signOut();dashboard.classList.add('
 (async()=>{
   const {data}=await db.auth.getUser();
   if(data.user){
+    if(data.user.email?.toLowerCase()===ADMIN_EMAIL){await db.auth.signOut();return;}
     if(!data.user.email_confirmed_at){await db.auth.signOut();return;}
     if(new URLSearchParams(location.search).get('next')==='booking'){location.replace('index.html#booking');return;}
     await render(data.user);

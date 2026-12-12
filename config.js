@@ -2,6 +2,11 @@
 window.APP_CONFIG = {
   SUPABASE_URL: 'https://boipswpkhlqrrdjhpzam.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_hbDhd1PnzzZuCGyEDqBxJg_CoJs3uWH',
+  ADMIN_EMAIL: 'matisahray@gmail.com',
+  AUTH_STORAGE_KEYS: {
+    CUSTOMER: 'verno-customer-auth-v1',
+    ADMIN: 'verno-admin-auth-v1'
+  },
   WHATSAPP_NUMBER: '989033579587',
   BARBER_NAME: 'متین صحرایی',
   SLOT_MINUTES: 40,

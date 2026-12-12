@@ -1,5 +1,5 @@
 const config=window.APP_CONFIG;
-const ADMIN_EMAIL='matisahray@gmail.com';
+const ADMIN_EMAIL=String(config?.ADMIN_EMAIL||'').toLowerCase();
 const $=selector=>document.querySelector(selector);
 let db=null;
 let appointments=[];
@@ -13,7 +13,9 @@ const statusLabels={
 };
 
 if(config?.SUPABASE_URL&&config?.SUPABASE_ANON_KEY&&window.supabase){
-  db=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY);
+  db=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY,{
+    auth:{storageKey:config.AUTH_STORAGE_KEYS.ADMIN}
+  });
 }else{
   $('#loginStatus').textContent='تنظیمات اتصال به سامانه کامل نیست.';
 }

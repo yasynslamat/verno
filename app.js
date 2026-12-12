@@ -1,4 +1,5 @@
 const cfg=window.APP_CONFIG;
+const ADMIN_EMAIL=String(cfg.ADMIN_EMAIL||'').toLowerCase();
 const toman=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 const serviceList=document.querySelector('#servicesList');
 const serviceSelect=document.querySelector('#serviceSelect');
@@ -88,7 +89,7 @@ function setNavigationAuth(user){
 }
 
 function setBookingAccess(user){
-  currentUser=user||null;
+  currentUser=user&&user.email?.toLowerCase()!==ADMIN_EMAIL?user:null;
   setNavigationAuth(currentUser);
   const allowed=!!currentUser;
   form.hidden=!allowed;
@@ -107,7 +108,9 @@ function setBookingAccess(user){
 }
 
 if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
-  db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{
+    auth:{storageKey:cfg.AUTH_STORAGE_KEYS.CUSTOMER}
+  });
   loadServiceCatalog();
   db.auth.onAuthStateChange((event,session)=>setBookingAccess(session?.user||null));
   db.auth.getUser().then(({data,error})=>{
