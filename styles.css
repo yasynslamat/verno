@@ -560,12 +560,12 @@ body:not(.admin-body):not(.auth-body) .hamb span{
 body:not(.admin-body):not(.auth-body) .hamb[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
 body:not(.admin-body):not(.auth-body) .hamb[aria-expanded="true"] span:nth-child(2){opacity:0;width:0}
 body:not(.admin-body):not(.auth-body) .hamb[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
-body:not(.admin-body):not(.auth-body) .reveal{
+html.verno-reveal-ready body:not(.admin-body):not(.auth-body) .reveal{
   opacity:0;transform:translateY(24px);
   transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
   transition-delay:var(--reveal-delay,0ms);
 }
-body:not(.admin-body):not(.auth-body) .reveal.is-visible{opacity:1;transform:translateY(0)}
+html.verno-reveal-ready body:not(.admin-body):not(.auth-body) .reveal.is-visible{opacity:1;transform:translateY(0)}
 body:not(.admin-body):not(.auth-body) .portrait-gallery{
   display:grid;grid-template-columns:1fr 1fr .82fr;align-items:stretch;gap:14px;
 }
@@ -671,7 +671,7 @@ body:not(.admin-body):not(.auth-body) .lightbox button:focus-visible{outline:2px
   body:not(.admin-body):not(.auth-body) .lightbox-nav{flex-basis:30px;width:30px;height:34px;font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){
-  body:not(.admin-body):not(.auth-body) .reveal{opacity:1;transform:none;transition:none}
+  html.verno-reveal-ready body:not(.admin-body):not(.auth-body) .reveal{opacity:1;transform:none;transition:none}
   body:not(.admin-body):not(.auth-body) .lightbox,
   body:not(.admin-body):not(.auth-body) .portrait-card img,
   body:not(.admin-body):not(.auth-body) .hamb span{transition:none}

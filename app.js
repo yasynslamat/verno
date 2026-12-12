@@ -332,18 +332,27 @@ revealTargets.forEach((element,index)=>{
 });
 let revealObserver=null;
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if('IntersectionObserver' in window&&!reduceMotion){
-  revealObserver=new IntersectionObserver((entries,observer)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-  revealTargets.forEach(element=>revealObserver.observe(element));
+const revealFallback=()=>revealTargets.forEach(element=>element.classList.add('is-visible'));
+
+if(!reduceMotion&&'IntersectionObserver' in window){
+  try{
+    revealObserver=new IntersectionObserver((entries,observer)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting||entry.intersectionRatio>0){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:0,rootMargin:'0px 0px -8% 0px'});
+    revealTargets.forEach(element=>revealObserver.observe(element));
+    document.documentElement.classList.add('verno-reveal-ready');
+    window.setTimeout(revealFallback,2200);
+  }catch(error){
+    revealObserver=null;
+    revealFallback();
+  }
 }else{
-  revealTargets.forEach(element=>element.classList.add('is-visible'));
+  revealFallback();
 }
 const servicesRevealObserver=new MutationObserver(records=>{
   records.forEach(record=>{
@@ -353,7 +362,7 @@ const servicesRevealObserver=new MutationObserver(records=>{
       cards.forEach((card,index)=>{
         card.classList.add('reveal');
         card.style.setProperty('--reveal-delay',Math.min(index,3)*90+'ms');
-        if(revealObserver)revealObserver.observe(card);
+        if(revealObserver){revealObserver.observe(card);window.setTimeout(()=>card.classList.add('is-visible'),2200);}
         else card.classList.add('is-visible');
       });
     });
