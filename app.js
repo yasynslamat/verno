@@ -331,16 +331,17 @@ form.addEventListener('submit',async event=>{
 });
 
 
-/* Portfolio images stored in Supabase Storage */
+/* Homepage portfolio preview: show only the four newest uploaded works */
 async function loadPortfolioImages(){
   if(!db)return;
   const gallery=document.querySelector('.portrait-gallery');
   if(!gallery)return;
   try{
     const {data,error}=await db.storage.from('portfolio').list('',{
-      limit:100,sortBy:{column:'created_at',order:'asc'}
+      limit:4,sortBy:{column:'created_at',order:'desc'}
     });
     if(error)throw error;
+    gallery.replaceChildren();
     (data||[]).filter(file=>file.name&&!file.name.startsWith('.')).forEach(file=>{
       const {data:publicData}=db.storage.from('portfolio').getPublicUrl(file.name);
       const card=document.createElement('div');
