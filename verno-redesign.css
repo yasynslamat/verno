@@ -1483,3 +1483,50 @@ footer>small{font:500 8px var(--font-display);letter-spacing:1.8px;color:var(--m
   .about>.kicker,.about>h2,.about>p{justify-self:center;text-align:center}
   .about>p{max-width:36rem}
 }
+
+
+/* Header controls: stable layout on desktop and mobile */
+.header{width:100%;min-height:76px;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.4vw,20px);direction:rtl;isolation:isolate;overflow:visible}
+.header>.logo{flex:0 0 auto;min-width:max-content}
+.header>nav{position:static;display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);margin:0;padding:0;background:transparent;border:0;box-shadow:none;white-space:nowrap}
+.header>nav>a{display:inline-flex;align-items:center;min-height:40px}
+.header>.call{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap}
+.header>.theme-toggle{display:grid!important;place-items:center;flex:0 0 42px;width:42px!important;height:42px!important;min-width:42px;margin:0!important;padding:0!important;position:relative;z-index:35;line-height:1;opacity:1;visibility:visible;pointer-events:auto}
+.header>.hamb{display:none;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;margin:0;padding:9px;position:relative;z-index:36;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.header>.hamb span{display:block;width:18px;height:2px;margin:2px 0;background:currentColor;transition:transform .2s,opacity .2s}
+.header>.hamb[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+.header>.hamb[aria-expanded="true"] span:nth-child(2){opacity:0}
+.header>.hamb[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+ .header{min-height:68px;padding:9px 5vw;gap:12px}
+ .header>.call{display:none!important}
+ .header>nav{display:none;position:absolute;top:calc(100% - 1px);right:0;left:0;width:100%;min-width:0;flex:none;align-items:stretch;justify-content:flex-start;gap:0;padding:12px 5vw 18px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(0,0,0,.12);white-space:normal;z-index:34}
+ .header>nav.open{display:flex!important;flex-direction:column}
+ .header>nav>a,.header>nav .nav-auth{width:100%;min-height:46px;display:flex;align-items:center}
+ .header>.theme-toggle{margin-inline-start:auto!important}
+ .header>.hamb{display:flex!important;flex-direction:column}
+}
+@media(max-width:380px){
+ .header{padding-inline:4vw;gap:8px}
+ .header>.logo{gap:8px}
+ .header>.logo b{font-size:8px;letter-spacing:1.2px}
+ .header>.logo>span{width:36px;height:36px}
+ .header>.theme-toggle,.header>.hamb{flex-basis:38px;width:38px!important;height:38px!important;min-width:38px}
+}
+
+/* Restore consistent, unmistakable button treatment site-wide */
+body:not(.admin-body):not(.auth-body) a.btn,
+body:not(.admin-body):not(.auth-body) button.btn,
+body:not(.admin-body):not(.auth-body) #bookingForm button[type="submit"]{
+ display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:3px;font-family:var(--font-body,"IBM Plex Sans Arabic",sans-serif);font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;cursor:pointer;white-space:normal;box-sizing:border-box
+}
+body:not(.admin-body):not(.auth-body) a.btn.gold,
+body:not(.admin-body):not(.auth-body) button.btn.gold,
+body:not(.admin-body):not(.auth-body) #bookingForm button[type="submit"]{background:var(--verno-gold,#c5a66a);color:#15120c;border-color:var(--verno-gold,#c5a66a);box-shadow:0 9px 28px rgba(0,0,0,.16)}
+body:not(.admin-body):not(.auth-body) a.btn.outline{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+body:not(.admin-body):not(.auth-body) a.btn:hover,body:not(.admin-body):not(.auth-body) button.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+body:not(.admin-body):not(.auth-body) .actions .btn,body:not(.admin-body):not(.auth-body) .booking-gate .btn,body:not(.admin-body):not(.auth-body) .closing .btn{width:auto;max-width:100%}
+@media(max-width:560px){body:not(.admin-body):not(.auth-body) .actions .btn,body:not(.admin-body):not(.auth-body) .booking-gate .btn,body:not(.admin-body):not(.auth-body) .closing .btn{width:100%}}
+
+/* Portfolio portraits retain their original full colour */
+body:not(.admin-body):not(.auth-body) #gallery .portrait-card img,body:not(.admin-body):not(.auth-body) #gallery .portrait-card:hover img{filter:none!important;-webkit-filter:none!important}
