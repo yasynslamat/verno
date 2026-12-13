@@ -113,6 +113,7 @@ if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
   });
   loadServiceCatalog();
   db.auth.onAuthStateChange((event,session)=>setBookingAccess(session?.user||null));
+  loadPortfolioImages();
   db.auth.getUser().then(({data,error})=>{
     if(error)console.error(error);
     setBookingAccess(data?.user||null);
@@ -303,6 +304,53 @@ form.addEventListener('submit',async event=>{
     submitButton.disabled=false;
   }
 });
+
+
+/* Theme preference */
+const themeToggle=document.querySelector('#themeToggle');
+const savedTheme=localStorage.getItem('verno-theme');
+function applyTheme(theme){
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  if(themeToggle){
+    themeToggle.setAttribute('aria-pressed',String(dark));
+    themeToggle.setAttribute('aria-label',dark?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک');
+    themeToggle.querySelector('.theme-toggle-icon').textContent=dark?'☀':'☾';
+  }
+}
+applyTheme(savedTheme==='dark'?'dark':'light');
+themeToggle?.addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('verno-theme',next);
+  applyTheme(next);
+});
+
+/* Portfolio images stored in Supabase Storage */
+async function loadPortfolioImages(){
+  if(!db)return;
+  const gallery=document.querySelector('.portrait-gallery');
+  const note=gallery?.querySelector('.portrait-note');
+  if(!gallery||!note)return;
+  try{
+    const {data,error}=await db.storage.from('portfolio').list('',{
+      limit:100,sortBy:{column:'created_at',order:'asc'}
+    });
+    if(error)throw error;
+    (data||[]).filter(file=>file.name&&!file.name.startsWith('.')).forEach(file=>{
+      const {data:publicData}=db.storage.from('portfolio').getPublicUrl(file.name);
+      const card=document.createElement('div');
+      card.className='portrait-card portfolio-uploaded-card';
+      const image=document.createElement('img');
+      image.src=publicData.publicUrl;
+      image.alt='نمونه‌کار متین صحرایی';
+      image.loading='lazy';
+      card.append(image);
+      gallery.insertBefore(card,note);
+    });
+  }catch(error){
+    console.warn('Portfolio images could not be loaded:',error);
+  }
+}
 
 const menuButton=document.querySelector('#hamb');
 const mainNav=document.querySelector('#nav');
