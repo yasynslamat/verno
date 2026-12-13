@@ -306,24 +306,29 @@ form.addEventListener('submit',async event=>{
 });
 
 
-/* Theme preference */
+/* Theme preference — initialize before page features */
 const themeToggle=document.querySelector('#themeToggle');
-const savedTheme=localStorage.getItem('verno-theme');
 function applyTheme(theme){
   const dark=theme==='dark';
   document.documentElement.dataset.theme=dark?'dark':'light';
   if(themeToggle){
     themeToggle.setAttribute('aria-pressed',String(dark));
     themeToggle.setAttribute('aria-label',dark?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک');
-    themeToggle.querySelector('.theme-toggle-icon').textContent=dark?'☀':'☾';
+    const icon=themeToggle.querySelector('.theme-toggle-icon');
+    if(icon)icon.textContent=dark?'☀':'☾';
   }
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  if(themeColor)themeColor.content=dark?'#111713':'#f3f0e8';
 }
-applyTheme(savedTheme==='dark'?'dark':'light');
+let savedTheme='light';
+try{savedTheme=localStorage.getItem('verno-theme')==='dark'?'dark':'light'}catch(error){}
+applyTheme(savedTheme);
 themeToggle?.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  localStorage.setItem('verno-theme',next);
+  try{localStorage.setItem('verno-theme',next)}catch(error){}
   applyTheme(next);
 });
+
 
 /* Portfolio images stored in Supabase Storage */
 async function loadPortfolioImages(){
