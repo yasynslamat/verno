@@ -7,8 +7,6 @@ window.APP_CONFIG = {
     CUSTOMER: 'verno-customer-auth-v1',
     ADMIN: 'verno-admin-auth-v1'
   },
-  WHATSAPP_NUMBER: '989033579587',
-  BARBER_NAME: 'متین صحرایی',
   SLOT_MINUTES: 40,
   OPEN_HOUR: 9,
   CLOSE_HOUR: 21,
