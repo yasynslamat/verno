@@ -12,12 +12,13 @@ function applyTheme(theme){
   const themeColor=document.querySelector('meta[name="theme-color"]');
   if(themeColor)themeColor.content=dark?'#111713':'#f3f0e8';
 }
+const THEME_STORAGE_KEY='verno-theme-v2';
 let savedTheme='light';
-try{savedTheme=localStorage.getItem('verno-theme')==='dark'?'dark':'light'}catch(error){}
+try{savedTheme=localStorage.getItem(THEME_STORAGE_KEY)==='dark'?'dark':'light'}catch(error){}
 applyTheme(savedTheme);
 themeToggle?.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  try{localStorage.setItem('verno-theme',next)}catch(error){}
+  try{localStorage.setItem(THEME_STORAGE_KEY,next)}catch(error){}
   applyTheme(next);
 });
 
