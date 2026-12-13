@@ -1,3 +1,27 @@
+/* Theme preference — initialize before page features */
+const themeToggle=document.querySelector('#themeToggle');
+function applyTheme(theme){
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  if(themeToggle){
+    themeToggle.setAttribute('aria-pressed',String(dark));
+    themeToggle.setAttribute('aria-label',dark?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک');
+    const icon=themeToggle.querySelector('.theme-toggle-icon');
+    if(icon)icon.textContent=dark?'☀':'☾';
+  }
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  if(themeColor)themeColor.content=dark?'#111713':'#f3f0e8';
+}
+let savedTheme='light';
+try{savedTheme=localStorage.getItem('verno-theme')==='dark'?'dark':'light'}catch(error){}
+applyTheme(savedTheme);
+themeToggle?.addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('verno-theme',next)}catch(error){}
+  applyTheme(next);
+});
+
+
 const cfg=window.APP_CONFIG;
 const ADMIN_EMAIL=String(cfg.ADMIN_EMAIL||'').toLowerCase();
 const toman=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
@@ -303,30 +327,6 @@ form.addEventListener('submit',async event=>{
   }finally{
     submitButton.disabled=false;
   }
-});
-
-
-/* Theme preference — initialize before page features */
-const themeToggle=document.querySelector('#themeToggle');
-function applyTheme(theme){
-  const dark=theme==='dark';
-  document.documentElement.dataset.theme=dark?'dark':'light';
-  if(themeToggle){
-    themeToggle.setAttribute('aria-pressed',String(dark));
-    themeToggle.setAttribute('aria-label',dark?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک');
-    const icon=themeToggle.querySelector('.theme-toggle-icon');
-    if(icon)icon.textContent=dark?'☀':'☾';
-  }
-  const themeColor=document.querySelector('meta[name="theme-color"]');
-  if(themeColor)themeColor.content=dark?'#111713':'#f3f0e8';
-}
-let savedTheme='light';
-try{savedTheme=localStorage.getItem('verno-theme')==='dark'?'dark':'light'}catch(error){}
-applyTheme(savedTheme);
-themeToggle?.addEventListener('click',()=>{
-  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  try{localStorage.setItem('verno-theme',next)}catch(error){}
-  applyTheme(next);
 });
 
 
