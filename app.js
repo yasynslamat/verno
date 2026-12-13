@@ -334,8 +334,7 @@ form.addEventListener('submit',async event=>{
 async function loadPortfolioImages(){
   if(!db)return;
   const gallery=document.querySelector('.portrait-gallery');
-  const note=gallery?.querySelector('.portrait-note');
-  if(!gallery||!note)return;
+  if(!gallery)return;
   try{
     const {data,error}=await db.storage.from('portfolio').list('',{
       limit:100,sortBy:{column:'created_at',order:'asc'}
@@ -350,7 +349,7 @@ async function loadPortfolioImages(){
       image.alt='نمونه‌کار متین صحرایی';
       image.loading='lazy';
       card.append(image);
-      gallery.insertBefore(card,note);
+      gallery.append(card);
     });
   }catch(error){
     console.warn('Portfolio images could not be loaded:',error);
