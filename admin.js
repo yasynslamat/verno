@@ -236,6 +236,102 @@ async function updateAppointmentStatus(appointmentId,status,button){
 }
 
 
+
+/* Portfolio image management */
+const PORTFOLIO_BUCKET='portfolio';
+function setPortfolioFeedback(message,type=''){
+  const element=$('#portfolioFeedback');
+  element.textContent=message;
+  element.dataset.state=type;
+}
+function renderPortfolioFiles(files){
+  const list=$('#portfolioList');
+  list.replaceChildren();
+  $('#portfolioTotal').textContent=new Intl.NumberFormat('fa-IR').format(files.length)+' تصویر';
+  if(!files.length){
+    const empty=document.createElement('div');
+    empty.className='admin-empty';
+    empty.textContent='هنوز تصویری بارگذاری نشده است.';
+    list.append(empty);
+    return;
+  }
+  files.forEach(file=>{
+    const card=document.createElement('article');
+    card.className='admin-portfolio-card';
+    const {data}=db.storage.from(PORTFOLIO_BUCKET).getPublicUrl(file.name);
+    const image=document.createElement('img');
+    image.src=data.publicUrl;
+    image.alt='نمونه‌کار بارگذاری‌شده';
+    image.loading='lazy';
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='admin-action is-cancel';
+    remove.textContent='حذف تصویر';
+    remove.addEventListener('click',()=>deletePortfolioFile(file.name,remove));
+    card.append(image,remove);
+    list.append(card);
+  });
+}
+async function loadPortfolioFiles(){
+  if(!db)return;
+  setPortfolioFeedback('در حال دریافت تصاویر…');
+  try{
+    const {data,error}=await db.storage.from(PORTFOLIO_BUCKET).list('',{
+      limit:100,sortBy:{column:'created_at',order:'desc'}
+    });
+    if(error)throw error;
+    const files=(data||[]).filter(file=>file.name&&!file.name.startsWith('.'));
+    renderPortfolioFiles(files);
+    setPortfolioFeedback('فهرست تصاویر بروزرسانی شد.','success');
+  }catch(error){
+    renderPortfolioFiles([]);
+    setPortfolioFeedback('دریافت تصاویر ممکن نشد. ابتدا فایل portfolio-storage.sql را در SQL Editor سوپابیس اجرا کن.','error');
+  }
+}
+async function deletePortfolioFile(name,button){
+  if(button.disabled)return;
+  if(!window.confirm('این تصویر از نمونه‌کارهای سایت حذف شود؟'))return;
+  button.disabled=true;
+  try{
+    const {error}=await db.storage.from(PORTFOLIO_BUCKET).remove([name]);
+    if(error)throw error;
+    await loadPortfolioFiles();
+    setPortfolioFeedback('تصویر حذف شد.','success');
+  }catch(error){
+    setPortfolioFeedback('حذف تصویر انجام نشد؛ دسترسی مدیر را بررسی کن.','error');
+    button.disabled=false;
+  }
+}
+$('#portfolioForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const files=Array.from($('#portfolioFiles').files||[]);
+  if(!db||!files.length)return;
+  if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)){
+    setPortfolioFeedback('فقط JPG، PNG یا WEBP با حجم حداکثر ۸ مگابایت مجاز است.','error');
+    return;
+  }
+  const button=$('#uploadPortfolio');
+  button.disabled=true;
+  setPortfolioFeedback('در حال بارگذاری تصاویر…');
+  try{
+    for(const file of files){
+      const extension=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path=Date.now()+'-'+crypto.randomUUID()+'.'+extension;
+      const {error}=await db.storage.from(PORTFOLIO_BUCKET).upload(path,file,{
+        cacheControl:'3600',upsert:false,contentType:file.type
+      });
+      if(error)throw error;
+    }
+    $('#portfolioForm').reset();
+    await loadPortfolioFiles();
+    setPortfolioFeedback('تصاویر با موفقیت بارگذاری شدند.','success');
+  }catch(error){
+    setPortfolioFeedback('بارگذاری کامل نشد. تنظیمات Storage و دسترسی مدیر را بررسی کن.','error');
+  }finally{
+    button.disabled=false;
+  }
+});
+
 let services=[];
 let serviceBusy=false;
 
@@ -413,7 +509,7 @@ async function showDashboard(user){
   }
   $('#loginBox').classList.add('hidden');
   $('#dashboard').classList.remove('hidden');
-  await Promise.all([loadAppointments(),loadServices()]);
+  await Promise.all([loadAppointments(),loadServices(),loadPortfolioFiles()]);
 }
 
 $('#loginForm').addEventListener('submit',async event=>{
