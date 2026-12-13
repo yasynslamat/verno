@@ -949,3 +949,85 @@ footer>small{font:500 8px var(--font-display);letter-spacing:1.8px;color:var(--m
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Mobile experience refinement — Verno */
+.mobile-booking-cta,.mobile-closing-booking{display:none}
+@media(max-width:900px){
+  .hero{padding:30px 6vw 48px;gap:22px}
+  .hero-copy{width:100%;justify-items:center;text-align:center;margin-inline:auto}
+  .hero-copy .eyebrow{justify-self:center}
+  .hero-copy h1{width:100%;text-align:center;font-size:clamp(42px,10vw,62px);line-height:1.42}
+  .hero-copy>p{max-width:34rem;margin-inline:auto;text-align:center}
+  .hero-copy .actions{justify-content:center;width:100%}
+  .hero-copy .hero-tags{justify-content:center;flex-wrap:wrap;width:100%;margin-top:24px}
+  .hero-visual{width:100%;justify-self:center}
+  .section-head{align-items:center;text-align:center}
+  .section-head>div{width:100%;text-align:center}
+  .section-head .muted,.section-head>.under{align-self:center}
+  .about{text-align:center;justify-items:center}
+  .about>.kicker,.about>h2,.about>p{justify-self:center;text-align:center}
+  .about>p{max-width:36rem}
+  .about-photo{width:100%}
+  .mobile-booking-cta{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    width:min(100%,390px);min-height:52px;margin:22px auto 0;padding:13px 20px;
+    background:var(--green);color:#fffaf0;text-decoration:none;border-radius:3px;
+    font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(37,72,61,.12)
+  }
+  .mobile-booking-cta span{font:700 17px var(--font-display)}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .service{
+    min-width:0;min-height:174px;padding:18px 15px 16px;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    text-align:right;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;box-shadow:0 8px 22px rgba(32,45,40,.045)
+  }
+  .service .num{display:inline-flex;align-items:center;min-height:25px;padding:3px 9px;
+    border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:9px}
+  .service h3{margin:13px 0 5px;font-size:15px;line-height:1.7;color:var(--ink)}
+  .service p{font-size:11px;line-height:1.9;color:var(--muted);margin:2px 0}
+  .service strong{margin-top:auto;padding-top:10px;font-size:13px;color:var(--green)}
+  .portrait-gallery{
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,80%);
+    grid-template-columns:none;gap:12px;overflow-x:auto;overflow-y:hidden;
+    padding:4px 2px 16px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+    overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface-soft)
+  }
+  .portrait-card,.portrait-card-tall{
+    width:100%;height:clamp(320px,105vw,440px);min-width:0;
+    scroll-snap-align:center;border-radius:8px
+  }
+  .portrait-note{
+    width:100%;min-height:220px;padding:24px 20px;align-self:stretch;
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    text-align:center;scroll-snap-align:center
+  }
+  .portrait-note .under{display:inline-block;margin-top:10px}
+  .booking{ text-align:center}
+  .booking>div:first-child{display:flex;flex-direction:column;align-items:center}
+  .booking>div:first-child>p{max-width:36rem}
+  .phone{align-items:center;width:100%}
+  .closing{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .mobile-closing-booking{display:inline-flex;width:min(100%,340px);margin:12px auto 0}
+}
+@media(max-width:560px){
+  .hero{padding-inline:5vw}
+  .hero-copy h1{font-size:clamp(39px,10.5vw,54px)}
+  .hero-copy>p{font-size:13px}
+  .hero-copy .actions{flex-direction:column;align-items:stretch;max-width:340px}
+  .hero-copy .actions .btn{width:100%}
+  .hero-copy .actions .under{padding:8px}
+  .services{gap:9px}
+  .service{min-height:170px;padding:15px 12px}
+  .service h3{font-size:14px}
+  .portrait-gallery{grid-auto-columns:minmax(0,86%);gap:10px}
+  .portrait-card,.portrait-card-tall{height:clamp(300px,112vw,410px)}
+  .portrait-note{min-height:240px}
+  .mobile-booking-cta{min-height:50px}
+}
+@media(max-width:360px){
+  .services{grid-template-columns:1fr 1fr}
+  .portrait-gallery{grid-auto-columns:90%}
+}
