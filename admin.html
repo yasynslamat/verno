@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="verno-redesign.css?v=20261214-light-fix">
+  <link rel="stylesheet" href="verno-redesign.css?v=20261214-theme-portfolio">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -115,12 +115,27 @@
         </form>
         <div id="servicesList" class="admin-services-list" aria-live="polite"></div>
       </section>
+      <section class="admin-portfolio">
+        <div class="admin-section-heading">
+          <div><div class="admin-eyebrow">PORTFOLIO / 03</div><h2>مدیریت نمونه‌کارها</h2></div>
+          <span id="portfolioTotal" class="admin-total">۰ تصویر</span>
+        </div>
+        <p class="admin-service-intro">تصاویر بارگذاری‌شده در این بخش به‌صورت خودکار در قسمت نمونه‌کارهای سایت نمایش داده می‌شوند.</p>
+        <form id="portfolioForm" class="admin-portfolio-form">
+          <label class="admin-upload-field" for="portfolioFiles">انتخاب تصاویر نمونه‌کار
+            <input id="portfolioFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+          </label>
+          <button id="uploadPortfolio" class="admin-primary" type="submit">بارگذاری تصاویر <span>↙</span></button>
+        </form>
+        <p id="portfolioFeedback" class="admin-feedback" role="status" aria-live="polite"></p>
+        <div id="portfolioList" class="admin-portfolio-grid" aria-live="polite"></div>
+      </section>
       <footer class="admin-footer"><span>VERNO / MATIN SAHRAEI</span><a href="index.html">مشاهده وب‌سایت ↗</a></footer>
     </section>
   </main>
 
   <script src="config.js?v=20261212-authsplit"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=20261212-authsplit"></script>
+  <script src="admin.js?v=20261214-theme-portfolio"></script>
 </body>
 </html>
