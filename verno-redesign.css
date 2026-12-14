@@ -1097,3 +1097,100 @@ body:not(.admin-body):not(.auth-body) #gallery .portrait-card img,body:not(.admi
   .portfolio-more-button{width:100%;margin-top:20px}
   .portfolio-page-heading{align-items:flex-start;flex-direction:column}
 }
+
+
+/* 2026-12-14 / Primary action redesign: hero, portfolio and appointment */
+:root{
+  --action-green:#263f34;
+  --action-green-hover:#1d3329;
+  --action-cream:#f5f1e7;
+  --action-copper:#b77b5e;
+}
+.hero .actions{gap:18px;flex-wrap:wrap}
+.hero .actions .btn.gold,
+.booking-gate .btn.gold,
+#bookingForm .btn.gold,
+#gallery .portfolio-more-button{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;
+  justify-content:space-between;gap:26px;min-height:56px;padding:8px 9px 8px 23px;
+  overflow:hidden;border:1px solid var(--action-green);border-radius:999px;
+  background:var(--action-green);color:var(--action-cream);
+  box-shadow:0 10px 26px rgba(38,63,52,.16);
+  font-size:13px;font-weight:700;letter-spacing:0;
+  transition:background .25s,border-color .25s,box-shadow .25s,transform .25s;
+}
+.hero .actions .btn.gold b,
+.booking-gate .btn.gold b,
+#bookingForm .btn.gold b,
+#gallery .portfolio-more-button b{
+  display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;
+  border-radius:50%;background:var(--action-cream);color:var(--action-green);
+  font:700 18px/1 Georgia;transition:transform .25s,background .25s,color .25s;
+}
+.hero .actions .btn.gold:hover,
+.booking-gate .btn.gold:hover,
+#bookingForm .btn.gold:hover,
+#gallery .portfolio-more-button:hover{
+  transform:translateY(-3px);background:var(--action-green-hover);
+  border-color:var(--action-green-hover);
+  box-shadow:0 15px 32px rgba(38,63,52,.23);filter:none;
+}
+.hero .actions .btn.gold:hover b,
+.booking-gate .btn.gold:hover b,
+#bookingForm .btn.gold:hover b,
+#gallery .portfolio-more-button:hover b{transform:rotate(-45deg)}
+.hero .actions .under{
+  display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 2px;
+  color:var(--ink);font-size:12px;font-weight:600;
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent);
+  transition:color .2s,border-color .2s,gap .2s;
+}
+.hero .actions .under:hover{gap:14px;color:var(--action-copper);border-color:var(--action-copper)}
+#gallery .portfolio-more-button{
+  width:max-content;min-width:230px;margin:30px auto 0;padding-inline:23px 9px;
+  text-decoration:none;
+}
+.booking-gate{border-radius:5px;border-color:color-mix(in srgb,var(--action-copper) 48%,var(--line));}
+.booking-gate .gate-mark{border-radius:50%;background:var(--action-green);color:var(--action-cream)}
+.booking-gate .btn.gold{width:100%;margin-top:4px}
+#bookingForm .btn.gold{width:100%;margin-top:4px}
+.hero .actions .btn:focus-visible,
+.hero .actions .under:focus-visible,
+.booking-gate .btn:focus-visible,
+#bookingForm .btn:focus-visible,
+#gallery .portfolio-more-button:focus-visible{
+  outline:3px solid var(--action-copper);outline-offset:4px;
+}
+:root[data-theme="dark"]{
+  --action-green:#d58b6e;
+  --action-green-hover:#e19a7c;
+  --action-cream:#171d18;
+  --action-copper:#e0a184;
+}
+:root[data-theme="dark"] .hero .actions .btn.gold,
+:root[data-theme="dark"] .booking-gate .btn.gold,
+:root[data-theme="dark"] #bookingForm .btn.gold,
+:root[data-theme="dark"] #gallery .portfolio-more-button{
+  color:#171d18;box-shadow:0 10px 28px rgba(0,0,0,.2)
+}
+:root[data-theme="dark"] .hero .actions .btn.gold b,
+:root[data-theme="dark"] .booking-gate .btn.gold b,
+:root[data-theme="dark"] #bookingForm .btn.gold b,
+:root[data-theme="dark"] #gallery .portfolio-more-button b{
+  background:#171d18;color:#e8a184
+}
+:root[data-theme="dark"] .hero .actions .under{border-color:#a8b1a866}
+:root[data-theme="dark"] .booking-gate{border-color:#d58b6e55}
+@media(max-width:560px){
+  .hero .actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .actions .btn.gold{width:100%;min-height:54px}
+  .hero .actions .under{justify-content:center;min-height:42px}
+  #gallery .portfolio-more-button{width:100%;min-width:0;min-height:54px;margin-top:20px}
+  .booking-gate .btn.gold,#bookingForm .btn.gold{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .actions .btn.gold,.hero .actions .under,
+  .booking-gate .btn.gold,#bookingForm .btn.gold,#gallery .portfolio-more-button,
+  .hero .actions .btn.gold b,.booking-gate .btn.gold b,
+  #bookingForm .btn.gold b,#gallery .portfolio-more-button b{transition:none}
+}
