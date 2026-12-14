@@ -531,7 +531,24 @@ $('#loginForm').addEventListener('submit',async event=>{
     }
     await showDashboard(data.user);
   }catch(error){
-    setFeedback('#loginStatus','ورود انجام نشد. ایمیل و رمز عبور را بررسی کن.','error');
+    const code=String(error?.code||'').toLowerCase();
+    const message=String(error?.message||'').toLowerCase();
+    console.error('[Verno admin login]',{
+      code:error?.code||null,
+      status:error?.status||null,
+      message:error?.message||String(error)
+    });
+    let feedback='خطای ورود: '+(error?.message||'خطای نامشخص');
+    if(code==='invalid_credentials'||message.includes('invalid login credentials')){
+      feedback='ایمیل یا رمز عبور واردشده صحیح نیست.';
+    }else if(code==='email_not_confirmed'||message.includes('email not confirmed')){
+      feedback='ایمیل حساب در Supabase تأیید نشده است.';
+    }else if(code==='too_many_requests'||message.includes('too many requests')){
+      feedback='تعداد تلاش‌های ورود زیاد بوده؛ کمی صبر کن و دوباره امتحان کن.';
+    }else if(message.includes('failed to fetch')||message.includes('network')){
+      feedback='اتصال به سرویس ورود برقرار نشد. اینترنت یا دسترسی مرورگر به Supabase را بررسی کن.';
+    }
+    setFeedback('#loginStatus',feedback,'error');
   }finally{
     button.disabled=false;
   }
