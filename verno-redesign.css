@@ -1194,3 +1194,82 @@ body:not(.admin-body):not(.auth-body) #gallery .portrait-card img,body:not(.admi
   .hero .actions .btn.gold b,.booking-gate .btn.gold b,
   #bookingForm .btn.gold b,#gallery .portfolio-more-button b{transition:none}
 }
+
+
+/* 2026-12-14 / Unify About and Services booking links with the main CTA */
+body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta,
+body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  width:max-content;max-width:100%;min-width:218px;min-height:56px;
+  margin:30px auto 0;padding:10px 58px;
+  border:1px solid var(--action-green);border-radius:999px;
+  background:var(--action-green);color:var(--action-cream);
+  box-shadow:0 10px 26px rgba(38,63,52,.16);
+  font:700 13px Vazirmatn,sans-serif;text-align:center;line-height:1.5;
+  transition:background .25s,border-color .25s,box-shadow .25s,transform .25s;
+}
+body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta span,
+body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta span{
+  position:absolute;left:8px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:var(--action-cream);color:var(--action-green);
+  font:700 18px/1 Georgia;transition:transform .25s,background .25s,color .25s;
+}
+body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta:hover,
+body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta:hover{
+  transform:translateY(-3px);background:var(--action-green-hover);
+  border-color:var(--action-green-hover);box-shadow:0 15px 32px rgba(38,63,52,.23);
+}
+body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta:hover span,
+body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta:hover span{
+  transform:translateY(-50%) rotate(-45deg)
+}
+/* Center every button label consistently, keeping decorative arrows anchored */
+body:not(.admin-body):not(.auth-body) .btn,
+body:not(.admin-body):not(.auth-body) button,
+body:not(.admin-body):not(.auth-body) .call,
+body:not(.admin-body):not(.auth-body) .nav-auth-link,
+body:not(.admin-body):not(.auth-body) .mobile-booking-cta{
+  text-align:center;
+}
+body:not(.admin-body):not(.auth-body) .hero .actions .btn.gold,
+body:not(.admin-body):not(.auth-body) .booking-gate .btn.gold,
+body:not(.admin-body):not(.auth-body) #bookingForm .btn.gold,
+body:not(.admin-body):not(.auth-body) #gallery .portfolio-more-button,
+body:not(.admin-body):not(.auth-body) .closing .btn.gold{
+  justify-content:center;padding-left:54px;padding-right:54px;
+}
+body:not(.admin-body):not(.auth-body) .hero .actions .btn.gold b,
+body:not(.admin-body):not(.auth-body) .booking-gate .btn.gold b,
+body:not(.admin-body):not(.auth-body) #bookingForm .btn.gold b,
+body:not(.admin-body):not(.auth-body) #gallery .portfolio-more-button b,
+body:not(.admin-body):not(.auth-body) .closing .btn.gold b{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+}
+body:not(.admin-body):not(.auth-body) .hero .actions .btn.gold:hover b,
+body:not(.admin-body):not(.auth-body) .booking-gate .btn.gold:hover b,
+body:not(.admin-body):not(.auth-body) #bookingForm .btn.gold:hover b,
+body:not(.admin-body):not(.auth-body) #gallery .portfolio-more-button:hover b,
+body:not(.admin-body):not(.auth-body) .closing .btn.gold:hover b{
+  transform:translateY(-50%) rotate(-45deg);
+}
+:root[data-theme="dark"] body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta,
+:root[data-theme="dark"] body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta{
+  color:#171d18;box-shadow:0 10px 28px rgba(0,0,0,.2)
+}
+:root[data-theme="dark"] body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta span,
+:root[data-theme="dark"] body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta span{
+  background:#171d18;color:#e8a184
+}
+@media(max-width:560px){
+  body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta,
+  body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta{
+    width:100%;min-width:0;margin-top:20px;min-height:54px
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta,
+  body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta,
+  body:not(.admin-body):not(.auth-body) .about .mobile-booking-cta span,
+  body:not(.admin-body):not(.auth-body) #services>.mobile-booking-cta span{transition:none}
+}
